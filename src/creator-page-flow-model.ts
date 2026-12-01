@@ -1,6 +1,6 @@
 /** Every Whitehat variant shares the same verified two-page creator journey. */
 export function creatorUsesTwoPageFlow(linkType: unknown): boolean {
-  return linkType === "whitehat" || linkType === "whitehat_v2" || linkType === "whitehat_v3";
+  return linkType === "whitehat" || linkType === "whitehat_v2" || linkType === "whitehat_v3" || linkType === "whitehat_v4";
 }
 
 export type CreatorPageStage = "intro" | "join";
@@ -31,7 +31,7 @@ export function creatorJourneySettings(settings: any, link: any, stage: CreatorP
     const clean = value.replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, max);
     return clean || (allowEmpty ? "" : fallback);
   };
-  const introText = text("__creator_intro_button_text", "more of me", 80);
+  const introText = text("__creator_intro_button_text", link?.link_type === "whitehat_v4" ? "Open link" : "more of me", 80);
   const joinText = text("__creator_join_button_text", "chat with me", 80);
   const joinDescription = text("__creator_join_description", "More of my content. Tap below to chat with me.", 240, true);
   const cards = Array.isArray(source.cta_cards) ? source.cta_cards : [];

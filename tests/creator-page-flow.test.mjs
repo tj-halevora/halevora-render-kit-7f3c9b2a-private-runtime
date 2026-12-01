@@ -53,6 +53,7 @@ test('campaign values survive both stages, including repeats and saved parameter
 
 test('all Whitehat variants share two-page presentation', () => {
   assert.equal(creatorUsesTwoPageFlow('whitehat_v3'), true);
+  assert.equal(creatorUsesTwoPageFlow('whitehat_v4'), true);
   assert.equal(creatorUsesTwoPageFlow('whitehat'), true);
   assert.equal(creatorUsesTwoPageFlow('whitehat_v2'), true);
   for (const type of ['greyhat','greyhat_v2','greyhat_v3','blackhat','',null,undefined]) assert.equal(creatorUsesTwoPageFlow(type), false);
