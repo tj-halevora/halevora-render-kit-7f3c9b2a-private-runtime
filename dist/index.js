@@ -124,6 +124,7 @@ var import_jsx_runtime = require("react/jsx-runtime");
 function CreatorJourneyLayout({ settings, pageFooter, nativeLinkSubtitle = false, renderAction, renderSocial, renderExtraSection }) {
   var _a, _b;
   const stage = settings.__creator_journey_stage;
+  const actionDescriptionId = import_react.default.useId();
   const sections = Array.isArray(settings.layout_sections) ? settings.layout_sections : ["header", "bio", "social_block", "voice_note", "cta_block", "gallery"];
   const enabled = (key) => sections.includes(key);
   const cards = enabled("cta_block") ? [...settings.cta_cards || []].sort((a, b) => (a.order || 0) - (b.order || 0)) : [];
@@ -151,8 +152,7 @@ function CreatorJourneyLayout({ settings, pageFooter, nativeLinkSubtitle = false
       .hvj-handle{font-size:13px;color:rgba(255,255,255,.72);margin:4px 0 0;line-height:1.5}
       .hvj-tag{font-size:13px;color:rgba(255,255,255,.8);margin:8px 0 0;line-height:1.5}
       .hvj-button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:12px 22px;border-radius:999px;background:#fff;color:#0b0b0b;font-weight:600;font-size:15px;line-height:1.5;text-decoration:none;border:0;cursor:pointer;width:100%;max-width:360px}
-      .hvj-button-copy{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font-weight:700}
-      .hvj-button-subtitle{font-size:13px;font-weight:400}
+      .hvj-button-subtitle{margin:6px 0 0;text-align:center;font-size:13px;color:rgba(255,255,255,.72)}
       .hvj-button:focus-visible,.hvj-social:focus-visible{outline:2px solid #fff;outline-offset:4px}
       .hvj-socials{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:18px}
       .hvj-social{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:999px;background:#1a1a1a;border:1px solid #2a2a2a;color:#fff;text-decoration:none}
@@ -178,10 +178,8 @@ function CreatorJourneyLayout({ settings, pageFooter, nativeLinkSubtitle = false
       ] })
     ] }),
     stage === "join" && enabled("bio") && settings.__creator_join_description && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "hvj-sub", children: settings.__creator_join_description }),
-    cards.map((card) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_react.default.Fragment, { children: renderAction(card, "hvj-button", nativeLinkSubtitle ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "hvj-button-copy", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: card.title }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "hvj-button-subtitle", children: "to open in your browser" })
-    ] }) : card.title) }, card.id)),
+    cards.map((card) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_react.default.Fragment, { children: renderAction(card, "hvj-button", nativeLinkSubtitle ? actionDescriptionId : void 0) }, card.id)),
+    nativeLinkSubtitle && cards.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "hvj-button-subtitle", id: actionDescriptionId, children: "to open in your browser" }),
     stage === "intro" && enabled("social_block") && socials.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", { className: "hvj-socials", "aria-label": "Socials", children: socials.map((social, index) => {
       const platform = String(social.platform || "").toLowerCase();
       const icon = /instagram/.test(platform) ? "mdi:instagram" : /snapchat/.test(platform) ? "ri:snapchat-fill" : /tiktok/.test(platform) ? "ic:baseline-tiktok" : social.icon || "mdi:link";
@@ -1821,9 +1819,9 @@ function LandingPageViewer({
               pageFooter,
               nativeLinkSubtitle: isV4Intro,
               renderExtraSection: (key) => key === "voice_note" ? settings.voice_note_url ? voiceSection : null : hasGallery ? gallerySection : null,
-              renderAction: (card, className, content) => {
-                if (isPreview) return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { type: "button", className, onClick: () => onCtaActivate == null ? void 0 : onCtaActivate(card.url, () => {
-                }), children: content });
+              renderAction: (card, className, descriptionId) => {
+                if (isPreview) return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { type: "button", className, "aria-describedby": descriptionId, onClick: () => onCtaActivate == null ? void 0 : onCtaActivate(card.url, () => {
+                }), children: card.title });
                 if (isV4Intro) {
                   return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
                     "a",
@@ -1831,12 +1829,13 @@ function LandingPageViewer({
                       className,
                       href: card.url,
                       "data-creator-native-link": "",
+                      "aria-describedby": descriptionId,
                       style: { WebkitTouchCallout: "default" },
-                      children: content
+                      children: card.title
                     }
                   );
                 }
-                return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { ...getNativeLinkProps(card.url, true), className, children: content });
+                return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { ...getNativeLinkProps(card.url, true), className, children: card.title });
               },
               renderSocial: (social, className, icon) => isPreview ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { href: social.url, className, "aria-label": social.platform || "Social profile", onClick: (event) => event.preventDefault(), children: icon }) : /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { ...getNativeLinkProps(social.url), className, "aria-label": social.platform || "Social profile", children: icon })
             }

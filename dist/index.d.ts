@@ -220,7 +220,7 @@ declare function CreatorJourneyLayout({ settings, pageFooter, nativeLinkSubtitle
     settings: any;
     pageFooter?: React.ReactNode;
     nativeLinkSubtitle?: boolean;
-    renderAction: (card: any, className: string, content: React.ReactNode) => React.ReactNode;
+    renderAction: (card: any, className: string, descriptionId?: string) => React.ReactNode;
     renderSocial: (social: any, className: string, icon: React.ReactNode) => React.ReactNode;
     renderExtraSection?: (key: "voice_note" | "gallery") => React.ReactNode;
 }): react_jsx_runtime.JSX.Element;
