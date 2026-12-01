@@ -1068,13 +1068,13 @@ useEffect(() => {
       onDragStartCapture={preventContentSave} onDropCapture={preventContentSave} style={contentProtectionStyle}>
       <CreatorJourneyLayout settings={settings} pageFooter={pageFooter} nativeLinkSubtitle={isV4Intro}
       renderExtraSection={key => key === "voice_note" ? settings.voice_note_url ? voiceSection : null : hasGallery ? gallerySection : null}
-      renderAction={(card, className, content) => {
-        if (isPreview) return <button type="button" className={className} onClick={() => onCtaActivate?.(card.url, () => {})}>{content}</button>;
+      renderAction={(card, className, descriptionId) => {
+        if (isPreview) return <button type="button" className={className} aria-describedby={descriptionId} onClick={() => onCtaActivate?.(card.url, () => {})}>{card.title}</button>;
         if (isV4Intro) {
-          return <a className={className} href={card.url} data-creator-native-link=""
-            style={{ WebkitTouchCallout: "default" } as React.CSSProperties}>{content}</a>;
+          return <a className={className} href={card.url} data-creator-native-link="" aria-describedby={descriptionId}
+            style={{ WebkitTouchCallout: "default" } as React.CSSProperties}>{card.title}</a>;
         }
-        return <a {...getNativeLinkProps(card.url, true)} className={className}>{content}</a>;
+        return <a {...getNativeLinkProps(card.url, true)} className={className}>{card.title}</a>;
       }}
       renderSocial={(social, className, icon) => isPreview
         ? <a href={social.url} className={className} aria-label={social.platform || "Social profile"} onClick={(event) => event.preventDefault()}>{icon}</a>

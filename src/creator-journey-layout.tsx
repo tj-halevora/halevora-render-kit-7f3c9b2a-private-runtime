@@ -11,11 +11,12 @@ export function CreatorJourneyLayout({ settings, pageFooter, nativeLinkSubtitle 
   settings: any;
   pageFooter?: React.ReactNode;
   nativeLinkSubtitle?: boolean;
-  renderAction: (card: any, className: string, content: React.ReactNode) => React.ReactNode;
+  renderAction: (card: any, className: string, descriptionId?: string) => React.ReactNode;
   renderSocial: (social: any, className: string, icon: React.ReactNode) => React.ReactNode;
   renderExtraSection?: (key: "voice_note" | "gallery") => React.ReactNode;
 }) {
   const stage: CreatorPageStage = settings.__creator_journey_stage;
+  const actionDescriptionId = React.useId();
   const sections = Array.isArray(settings.layout_sections) ? settings.layout_sections : ["header", "bio", "social_block", "voice_note", "cta_block", "gallery"];
   const enabled = (key: string) => sections.includes(key);
   const cards = enabled("cta_block") ? [...(settings.cta_cards || [])].sort((a: any, b: any) => (a.order || 0) - (b.order || 0)) : [];
@@ -45,8 +46,7 @@ export function CreatorJourneyLayout({ settings, pageFooter, nativeLinkSubtitle 
       .hvj-handle{font-size:13px;color:rgba(255,255,255,.72);margin:4px 0 0;line-height:1.5}
       .hvj-tag{font-size:13px;color:rgba(255,255,255,.8);margin:8px 0 0;line-height:1.5}
       .hvj-button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:12px 22px;border-radius:999px;background:#fff;color:#0b0b0b;font-weight:600;font-size:15px;line-height:1.5;text-decoration:none;border:0;cursor:pointer;width:100%;max-width:360px}
-      .hvj-button-copy{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font-weight:700}
-      .hvj-button-subtitle{font-size:13px;font-weight:400}
+      .hvj-button-subtitle{margin:6px 0 0;text-align:center;font-size:13px;color:rgba(255,255,255,.72)}
       .hvj-button:focus-visible,.hvj-social:focus-visible{outline:2px solid #fff;outline-offset:4px}
       .hvj-socials{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:18px}
       .hvj-social{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:999px;background:#1a1a1a;border:1px solid #2a2a2a;color:#fff;text-decoration:none}
@@ -65,10 +65,9 @@ export function CreatorJourneyLayout({ settings, pageFooter, nativeLinkSubtitle 
     </div>
     {stage === "join" && enabled("bio") && settings.__creator_join_description && <p className="hvj-sub">{settings.__creator_join_description}</p>}
     {cards.map((card: any) => <React.Fragment key={card.id}>
-      {renderAction(card, "hvj-button", nativeLinkSubtitle
-        ? <span className="hvj-button-copy"><span>{card.title}</span><span className="hvj-button-subtitle">to open in your browser</span></span>
-        : card.title)}
+      {renderAction(card, "hvj-button", nativeLinkSubtitle ? actionDescriptionId : undefined)}
     </React.Fragment>)}
+    {nativeLinkSubtitle && cards.length > 0 && <p className="hvj-button-subtitle" id={actionDescriptionId}>to open in your browser</p>}
     {stage === "intro" && enabled("social_block") && socials.length > 0 && <nav className="hvj-socials" aria-label="Socials">{socials.map((social: any, index: number) => {
       const platform = String(social.platform || "").toLowerCase();
       const icon = /instagram/.test(platform) ? "mdi:instagram" : /snapchat/.test(platform) ? "ri:snapchat-fill" : /tiktok/.test(platform) ? "ic:baseline-tiktok" : social.icon || "mdi:link";
