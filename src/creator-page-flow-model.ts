@@ -5,6 +5,8 @@ export function creatorUsesTwoPageFlow(linkType: unknown): boolean {
 
 export type CreatorPageStage = "intro" | "join";
 
+export const WHITEHAT_V4_INTRO_BUTTON_LABEL = "Press and hold";
+
 export function creatorDisplayName(settings: any, link: any): string {
   for (const value of [settings?.display_name, link?.creator_name, link?.title, link?.domain]) {
     if (typeof value === "string" && value.trim()) return value.trim().slice(0, 160);
@@ -31,7 +33,7 @@ export function creatorJourneySettings(settings: any, link: any, stage: CreatorP
     const clean = value.replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, max);
     return clean || (allowEmpty ? "" : fallback);
   };
-  const introText = text("__creator_intro_button_text", link?.link_type === "whitehat_v4" ? "Open link" : "more of me", 80);
+  const introText = text("__creator_intro_button_text", link?.link_type === "whitehat_v4" ? WHITEHAT_V4_INTRO_BUTTON_LABEL : "more of me", 80);
   const joinText = text("__creator_join_button_text", "chat with me", 80);
   const joinDescription = text("__creator_join_description", "More of my content. Tap below to chat with me.", 240, true);
   const cards = Array.isArray(source.cta_cards) ? source.cta_cards : [];
