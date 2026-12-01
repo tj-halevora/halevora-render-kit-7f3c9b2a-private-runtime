@@ -7,16 +7,19 @@ import type { CreatorPageStage } from "./creator-page-flow-model";
 /** The same photo-card presentation is used by the public page and editor preview.
  * Navigation stays with the host renderer, including its existing tracked links.
  */
-export function CreatorJourneyLayout({ settings, pageFooter, renderAction, renderSocial, renderExtraSection }: {
+export function CreatorJourneyLayout({ settings, pageFooter, nativeLinkHint = false, renderAction, renderSocial, renderExtraSection }: {
   settings: any;
   pageFooter?: React.ReactNode;
-  renderAction: (card: any, className: string) => React.ReactNode;
+  nativeLinkHint?: boolean;
+  renderAction: (card: any, className: string, descriptionId?: string) => React.ReactNode;
   renderSocial: (social: any, className: string, icon: React.ReactNode) => React.ReactNode;
   renderExtraSection?: (key: "voice_note" | "gallery") => React.ReactNode;
 }) {
   const stage: CreatorPageStage = settings.__creator_journey_stage;
+  const actionHintId = React.useId();
   const sections = Array.isArray(settings.layout_sections) ? settings.layout_sections : ["header", "bio", "social_block", "voice_note", "cta_block", "gallery"];
   const enabled = (key: string) => sections.includes(key);
+  const cards = enabled("cta_block") ? [...(settings.cta_cards || [])].sort((a: any, b: any) => (a.order || 0) - (b.order || 0)) : [];
   const usesVideoCover = ["video", "video_background"].includes(settings.profile_display_mode) ||
     (settings.profile_display_mode === "avatar" && settings.section_spacing?.__profile_video_background);
   const photo = usesVideoCover
@@ -60,7 +63,8 @@ export function CreatorJourneyLayout({ settings, pageFooter, renderAction, rende
       </div>
     </div>
     {stage === "join" && enabled("bio") && settings.__creator_join_description && <p className="hvj-sub">{settings.__creator_join_description}</p>}
-    {enabled("cta_block") && [...(settings.cta_cards || [])].sort((a: any, b: any) => (a.order || 0) - (b.order || 0)).map((card: any) => <React.Fragment key={card.id}>{renderAction(card, "hvj-button")}</React.Fragment>)}
+    {cards.map((card: any) => <React.Fragment key={card.id}>{renderAction(card, "hvj-button", nativeLinkHint ? actionHintId : undefined)}</React.Fragment>)}
+    {nativeLinkHint && cards.length > 0 && <p className="hvj-sub" id={actionHintId}>On your phone, press and hold for your browser’s link menu.</p>}
     {stage === "intro" && enabled("social_block") && socials.length > 0 && <nav className="hvj-socials" aria-label="Socials">{socials.map((social: any, index: number) => {
       const platform = String(social.platform || "").toLowerCase();
       const icon = /instagram/.test(platform) ? "mdi:instagram" : /snapchat/.test(platform) ? "ri:snapchat-fill" : /tiktok/.test(platform) ? "ic:baseline-tiktok" : social.icon || "mdi:link";

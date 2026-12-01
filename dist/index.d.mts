@@ -133,7 +133,7 @@ interface Link {
     destination_url: string | null;
     domain?: string | null;
     path?: string | null;
-    link_type?: "whitehat" | "greyhat" | "blackhat" | "whitehat_v2" | "whitehat_v3" | "greyhat_v2" | "greyhat_v3" | null;
+    link_type?: "whitehat" | "greyhat" | "blackhat" | "whitehat_v2" | "whitehat_v3" | "whitehat_v4" | "greyhat_v2" | "greyhat_v3" | null;
 }
 
 interface LandingPageViewerProps {
@@ -215,10 +215,11 @@ declare function CreatorPageFlow({ link, settings, creatorName: ownerName, stage
 /** The same photo-card presentation is used by the public page and editor preview.
  * Navigation stays with the host renderer, including its existing tracked links.
  */
-declare function CreatorJourneyLayout({ settings, pageFooter, renderAction, renderSocial, renderExtraSection }: {
+declare function CreatorJourneyLayout({ settings, pageFooter, nativeLinkHint, renderAction, renderSocial, renderExtraSection }: {
     settings: any;
     pageFooter?: React.ReactNode;
-    renderAction: (card: any, className: string) => React.ReactNode;
+    nativeLinkHint?: boolean;
+    renderAction: (card: any, className: string, descriptionId?: string) => React.ReactNode;
     renderSocial: (social: any, className: string, icon: React.ReactNode) => React.ReactNode;
     renderExtraSection?: (key: "voice_note" | "gallery") => React.ReactNode;
 }): react_jsx_runtime.JSX.Element;

@@ -49,7 +49,7 @@ module.exports = __toCommonJS(index_exports);
 
 // src/creator-page-flow-model.ts
 function creatorUsesTwoPageFlow(linkType) {
-  return linkType === "whitehat" || linkType === "whitehat_v2" || linkType === "whitehat_v3";
+  return linkType === "whitehat" || linkType === "whitehat_v2" || linkType === "whitehat_v3" || linkType === "whitehat_v4";
 }
 function creatorDisplayName(settings, link) {
   for (const value of [settings == null ? void 0 : settings.display_name, link == null ? void 0 : link.creator_name, link == null ? void 0 : link.title, link == null ? void 0 : link.domain]) {
@@ -75,7 +75,7 @@ function creatorJourneySettings(settings, link, stage, joinHref) {
     const clean = value.replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, max);
     return clean || (allowEmpty ? "" : fallback2);
   };
-  const introText = text("__creator_intro_button_text", "more of me", 80);
+  const introText = text("__creator_intro_button_text", (link == null ? void 0 : link.link_type) === "whitehat_v4" ? "Open link" : "more of me", 80);
   const joinText = text("__creator_join_button_text", "chat with me", 80);
   const joinDescription = text("__creator_join_description", "More of my content. Tap below to chat with me.", 240, true);
   const cards = Array.isArray(source.cta_cards) ? source.cta_cards : [];
@@ -119,11 +119,13 @@ function creatorJourneySettings(settings, link, stage, joinHref) {
 var import_react = __toESM(require("react"));
 var import_react2 = require("@iconify/react");
 var import_jsx_runtime = require("react/jsx-runtime");
-function CreatorJourneyLayout({ settings, pageFooter, renderAction, renderSocial, renderExtraSection }) {
+function CreatorJourneyLayout({ settings, pageFooter, nativeLinkHint = false, renderAction, renderSocial, renderExtraSection }) {
   var _a, _b;
   const stage = settings.__creator_journey_stage;
+  const actionHintId = import_react.default.useId();
   const sections = Array.isArray(settings.layout_sections) ? settings.layout_sections : ["header", "bio", "social_block", "voice_note", "cta_block", "gallery"];
   const enabled = (key) => sections.includes(key);
+  const cards = enabled("cta_block") ? [...settings.cta_cards || []].sort((a, b) => (a.order || 0) - (b.order || 0)) : [];
   const usesVideoCover = ["video", "video_background"].includes(settings.profile_display_mode) || settings.profile_display_mode === "avatar" && ((_a = settings.section_spacing) == null ? void 0 : _a.__profile_video_background);
   const photo = usesVideoCover ? settings.header_video_poster_url || settings.avatar_url : settings.avatar_url || settings.header_video_poster_url;
   const socials = Array.isArray(settings.social_links) ? settings.social_links : [];
@@ -173,7 +175,8 @@ function CreatorJourneyLayout({ settings, pageFooter, renderAction, renderSocial
       ] })
     ] }),
     stage === "join" && enabled("bio") && settings.__creator_join_description && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "hvj-sub", children: settings.__creator_join_description }),
-    enabled("cta_block") && [...settings.cta_cards || []].sort((a, b) => (a.order || 0) - (b.order || 0)).map((card) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_react.default.Fragment, { children: renderAction(card, "hvj-button") }, card.id)),
+    cards.map((card) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_react.default.Fragment, { children: renderAction(card, "hvj-button", nativeLinkHint ? actionHintId : void 0) }, card.id)),
+    nativeLinkHint && cards.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "hvj-sub", id: actionHintId, children: "On your phone, press and hold for your browser\u2019s link menu." }),
     stage === "intro" && enabled("social_block") && socials.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", { className: "hvj-socials", "aria-label": "Socials", children: socials.map((social, index) => {
       const platform = String(social.platform || "").toLowerCase();
       const icon = /instagram/.test(platform) ? "mdi:instagram" : /snapchat/.test(platform) ? "ri:snapchat-fill" : /tiktok/.test(platform) ? "ic:baseline-tiktok" : social.icon || "mdi:link";
@@ -1130,6 +1133,8 @@ function LandingPageViewer({
   const [lightboxUrl, setLightboxUrl] = (0, import_react23.useState)(null);
   const galleryTouchStartX = (0, import_react23.useRef)(null);
   const viewerRootRef = (0, import_react23.useRef)(null);
+  const journeyStage = settings.__creator_journey_stage;
+  const isV4Intro = link.link_type === "whitehat_v4" && journeyStage === "intro";
   const protectPublicContent = !isPreview;
   const contentProtectionStyle = protectPublicContent ? {
     paddingTop: "env(safe-area-inset-top)",
@@ -1301,7 +1306,7 @@ function LandingPageViewer({
     return /Mobi|iPhone|iPad|iPod|Android/i.test(ua);
   };
   const normalizedLinkType = (link.link_type || "").toLowerCase();
-  const isWhitehatLink = normalizedLinkType === "whitehat" || normalizedLinkType === "whitehat_v2" || normalizedLinkType === "whitehat_v3";
+  const isWhitehatLink = creatorUsesTwoPageFlow(normalizedLinkType);
   const alreadyInChrome = typeof navigator !== "undefined" && /\bCriOS\//i.test(navigator.userAgent) && !isInAppBrowser() && !isInstagramInAppBrowser();
   const shouldEscapeInAppBrowser = browserHandoff !== "none" && (browserHandoff !== "in-app-only" || isInAppBrowser() || isInstagramInAppBrowser()) && !isPreview && !alreadyInChrome && (isWhitehatLink || isInAppBrowser()) && (isWhitehatLink || link.enable_deeplink !== false) && (!isWhitehatLink || isMobileBrowser());
   const buildDeepLinkUrl = (absoluteUrl) => {
@@ -1588,7 +1593,7 @@ function LandingPageViewer({
     () => {
       var _a2;
       if (isPreview) return;
-      if (link.link_type !== "whitehat" && link.link_type !== "whitehat_v2" && link.link_type !== "whitehat_v3") return;
+      if (!creatorUsesTwoPageFlow(link.link_type)) return;
       if (!settings.auto_redirect_enabled) return;
       const cards = settings.cta_cards || [];
       if (!cards.length) return;
@@ -1790,13 +1795,16 @@ function LandingPageViewer({
     ),
     "  "
   ] });
-  if (["intro", "join"].includes(settings.__creator_journey_stage)) {
+  if (journeyStage === "intro" || journeyStage === "join") {
     return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
       "div",
       {
         ref: viewerRootRef,
         "data-halevora-protected": protectPublicContent ? "true" : void 0,
-        onContextMenuCapture: preventContentSave,
+        onContextMenuCapture: (event) => {
+          if (isV4Intro && event.target instanceof Element && event.target.closest("a[data-creator-native-link]")) return;
+          preventContentSave(event);
+        },
         onDragStartCapture: preventContentSave,
         onDropCapture: preventContentSave,
         style: contentProtectionStyle,
@@ -1806,9 +1814,26 @@ function LandingPageViewer({
             {
               settings,
               pageFooter,
+              nativeLinkHint: isV4Intro,
               renderExtraSection: (key) => key === "voice_note" ? settings.voice_note_url ? voiceSection : null : hasGallery ? gallerySection : null,
-              renderAction: (card, className) => isPreview ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { type: "button", className, onClick: () => onCtaActivate == null ? void 0 : onCtaActivate(card.url, () => {
-              }), children: card.title }) : /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { ...getNativeLinkProps(card.url, true), className, children: card.title }),
+              renderAction: (card, className, descriptionId) => {
+                if (isPreview) return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { type: "button", className, "aria-describedby": descriptionId, onClick: () => onCtaActivate == null ? void 0 : onCtaActivate(card.url, () => {
+                }), children: card.title });
+                if (isV4Intro) {
+                  return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+                    "a",
+                    {
+                      className,
+                      href: card.url,
+                      "aria-describedby": descriptionId,
+                      "data-creator-native-link": "",
+                      style: { WebkitTouchCallout: "default" },
+                      children: card.title
+                    }
+                  );
+                }
+                return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { ...getNativeLinkProps(card.url, true), className, children: card.title });
+              },
               renderSocial: (social, className, icon) => isPreview ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { href: social.url, className, "aria-label": social.platform || "Social profile", onClick: (event) => event.preventDefault(), children: icon }) : /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { ...getNativeLinkProps(social.url), className, "aria-label": social.platform || "Social profile", children: icon })
             }
           ),

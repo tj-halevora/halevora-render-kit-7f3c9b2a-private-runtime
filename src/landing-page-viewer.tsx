@@ -1,6 +1,6 @@
 "use client";
 
-import { appendCreatorJourneySearch } from "./creator-page-flow-model";
+import { appendCreatorJourneySearch, creatorUsesTwoPageFlow } from "./creator-page-flow-model";
 import { CreatorJourneyLayout } from "./creator-journey-layout";
 import React, { useState, useEffect, useRef } from "react";
 
@@ -225,6 +225,8 @@ export function LandingPageViewer({
   const [lightboxUrl, setLightboxUrl] = useState<string | null>(null);
   const galleryTouchStartX = useRef<number | null>(null);
   const viewerRootRef = useRef<HTMLDivElement | null>(null);
+  const journeyStage = (settings as LandingPageSettings & { __creator_journey_stage?: string }).__creator_journey_stage;
+  const isV4Intro = link.link_type === "whitehat_v4" && journeyStage === "intro";
   const protectPublicContent = !isPreview;
   const contentProtectionStyle = protectPublicContent
     ? ({
@@ -450,8 +452,7 @@ export function LandingPageViewer({
 
   const normalizedLinkType =
     ((link as { link_type?: string }).link_type || "").toLowerCase();
-  const isWhitehatLink =
-    normalizedLinkType === "whitehat" || normalizedLinkType === "whitehat_v2" || normalizedLinkType === "whitehat_v3";
+  const isWhitehatLink = creatorUsesTwoPageFlow(normalizedLinkType);
   // Chrome on iOS is already an external browser. Run the normal same-tab flow.
   const alreadyInChrome = typeof navigator !== "undefined" &&
     /\bCriOS\//i.test(navigator.userAgent) && !isInAppBrowser() && !isInstagramInAppBrowser();
@@ -824,7 +825,7 @@ useEffect(() => {
   useEffect(
     () => {
       if (isPreview) return;
-      if (link.link_type !== "whitehat" && link.link_type !== "whitehat_v2" && link.link_type !== "whitehat_v3") return;
+      if (!creatorUsesTwoPageFlow(link.link_type)) return;
       if (!settings.auto_redirect_enabled) return;
 
       const cards = settings.cta_cards || [];
@@ -1058,14 +1059,23 @@ useEffect(() => {
                 </motion.div>
               )}  </>;
 
-  if (["intro", "join"].includes((settings as any).__creator_journey_stage)) {
+  if (journeyStage === "intro" || journeyStage === "join") {
     return <div ref={viewerRootRef} data-halevora-protected={protectPublicContent ? "true" : undefined}
-      onContextMenuCapture={preventContentSave} onDragStartCapture={preventContentSave} onDropCapture={preventContentSave} style={contentProtectionStyle}>
-      <CreatorJourneyLayout settings={settings} pageFooter={pageFooter}
+      onContextMenuCapture={(event) => {
+        if (isV4Intro && event.target instanceof Element && event.target.closest("a[data-creator-native-link]")) return;
+        preventContentSave(event);
+      }}
+      onDragStartCapture={preventContentSave} onDropCapture={preventContentSave} style={contentProtectionStyle}>
+      <CreatorJourneyLayout settings={settings} pageFooter={pageFooter} nativeLinkHint={isV4Intro}
       renderExtraSection={key => key === "voice_note" ? settings.voice_note_url ? voiceSection : null : hasGallery ? gallerySection : null}
-      renderAction={(card, className) => isPreview
-        ? <button type="button" className={className} onClick={() => onCtaActivate?.(card.url, () => {})}>{card.title}</button>
-        : <a {...getNativeLinkProps(card.url, true)} className={className}>{card.title}</a>}
+      renderAction={(card, className, descriptionId) => {
+        if (isPreview) return <button type="button" className={className} aria-describedby={descriptionId} onClick={() => onCtaActivate?.(card.url, () => {})}>{card.title}</button>;
+        if (isV4Intro) {
+          return <a className={className} href={card.url} aria-describedby={descriptionId} data-creator-native-link=""
+            style={{ WebkitTouchCallout: "default" } as React.CSSProperties}>{card.title}</a>;
+        }
+        return <a {...getNativeLinkProps(card.url, true)} className={className}>{card.title}</a>;
+      }}
       renderSocial={(social, className, icon) => isPreview
         ? <a href={social.url} className={className} aria-label={social.platform || "Social profile"} onClick={(event) => event.preventDefault()}>{icon}</a>
         : <a {...getNativeLinkProps(social.url)} className={className} aria-label={social.platform || "Social profile"}>{icon}</a>} />
