@@ -38,6 +38,7 @@ __export(index_exports, {
   LandingPageViewer: () => LandingPageViewer,
   MAX_CREATOR_PRIVACY_POLICY_LENGTH: () => MAX_CREATOR_PRIVACY_POLICY_LENGTH,
   ModernAudioPlayer: () => ModernAudioPlayer,
+  WHITEHAT_V4_INTRO_BUTTON_LABEL: () => WHITEHAT_V4_INTRO_BUTTON_LABEL,
   appendCreatorJourneySearch: () => appendCreatorJourneySearch,
   creatorDisplayName: () => creatorDisplayName,
   creatorJourneySettings: () => creatorJourneySettings,
@@ -51,6 +52,7 @@ module.exports = __toCommonJS(index_exports);
 function creatorUsesTwoPageFlow(linkType) {
   return linkType === "whitehat" || linkType === "whitehat_v2" || linkType === "whitehat_v3" || linkType === "whitehat_v4";
 }
+var WHITEHAT_V4_INTRO_BUTTON_LABEL = "Press and hold";
 function creatorDisplayName(settings, link) {
   for (const value of [settings == null ? void 0 : settings.display_name, link == null ? void 0 : link.creator_name, link == null ? void 0 : link.title, link == null ? void 0 : link.domain]) {
     if (typeof value === "string" && value.trim()) return value.trim().slice(0, 160);
@@ -75,7 +77,7 @@ function creatorJourneySettings(settings, link, stage, joinHref) {
     const clean = value.replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, max);
     return clean || (allowEmpty ? "" : fallback2);
   };
-  const introText = text("__creator_intro_button_text", (link == null ? void 0 : link.link_type) === "whitehat_v4" ? "Open link" : "more of me", 80);
+  const introText = text("__creator_intro_button_text", (link == null ? void 0 : link.link_type) === "whitehat_v4" ? WHITEHAT_V4_INTRO_BUTTON_LABEL : "more of me", 80);
   const joinText = text("__creator_join_button_text", "chat with me", 80);
   const joinDescription = text("__creator_join_description", "More of my content. Tap below to chat with me.", 240, true);
   const cards = Array.isArray(source.cta_cards) ? source.cta_cards : [];
@@ -119,10 +121,9 @@ function creatorJourneySettings(settings, link, stage, joinHref) {
 var import_react = __toESM(require("react"));
 var import_react2 = require("@iconify/react");
 var import_jsx_runtime = require("react/jsx-runtime");
-function CreatorJourneyLayout({ settings, pageFooter, nativeLinkHint = false, renderAction, renderSocial, renderExtraSection }) {
+function CreatorJourneyLayout({ settings, pageFooter, nativeLinkSubtitle = false, renderAction, renderSocial, renderExtraSection }) {
   var _a, _b;
   const stage = settings.__creator_journey_stage;
-  const actionHintId = import_react.default.useId();
   const sections = Array.isArray(settings.layout_sections) ? settings.layout_sections : ["header", "bio", "social_block", "voice_note", "cta_block", "gallery"];
   const enabled = (key) => sections.includes(key);
   const cards = enabled("cta_block") ? [...settings.cta_cards || []].sort((a, b) => (a.order || 0) - (b.order || 0)) : [];
@@ -150,6 +151,8 @@ function CreatorJourneyLayout({ settings, pageFooter, nativeLinkHint = false, re
       .hvj-handle{font-size:13px;color:rgba(255,255,255,.72);margin:4px 0 0;line-height:1.5}
       .hvj-tag{font-size:13px;color:rgba(255,255,255,.8);margin:8px 0 0;line-height:1.5}
       .hvj-button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:12px 22px;border-radius:999px;background:#fff;color:#0b0b0b;font-weight:600;font-size:15px;line-height:1.5;text-decoration:none;border:0;cursor:pointer;width:100%;max-width:360px}
+      .hvj-button-copy{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font-weight:700}
+      .hvj-button-subtitle{font-size:13px;font-weight:400}
       .hvj-button:focus-visible,.hvj-social:focus-visible{outline:2px solid #fff;outline-offset:4px}
       .hvj-socials{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:18px}
       .hvj-social{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:999px;background:#1a1a1a;border:1px solid #2a2a2a;color:#fff;text-decoration:none}
@@ -175,8 +178,10 @@ function CreatorJourneyLayout({ settings, pageFooter, nativeLinkHint = false, re
       ] })
     ] }),
     stage === "join" && enabled("bio") && settings.__creator_join_description && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "hvj-sub", children: settings.__creator_join_description }),
-    cards.map((card) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_react.default.Fragment, { children: renderAction(card, "hvj-button", nativeLinkHint ? actionHintId : void 0) }, card.id)),
-    nativeLinkHint && cards.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "hvj-sub", id: actionHintId, children: "On your phone, press and hold for your browser\u2019s link menu." }),
+    cards.map((card) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_react.default.Fragment, { children: renderAction(card, "hvj-button", nativeLinkSubtitle ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "hvj-button-copy", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: card.title }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "hvj-button-subtitle", children: "to open in your browser" })
+    ] }) : card.title) }, card.id)),
     stage === "intro" && enabled("social_block") && socials.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", { className: "hvj-socials", "aria-label": "Socials", children: socials.map((social, index) => {
       const platform = String(social.platform || "").toLowerCase();
       const icon = /instagram/.test(platform) ? "mdi:instagram" : /snapchat/.test(platform) ? "ri:snapchat-fill" : /tiktok/.test(platform) ? "ic:baseline-tiktok" : social.icon || "mdi:link";
@@ -1814,25 +1819,24 @@ function LandingPageViewer({
             {
               settings,
               pageFooter,
-              nativeLinkHint: isV4Intro,
+              nativeLinkSubtitle: isV4Intro,
               renderExtraSection: (key) => key === "voice_note" ? settings.voice_note_url ? voiceSection : null : hasGallery ? gallerySection : null,
-              renderAction: (card, className, descriptionId) => {
-                if (isPreview) return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { type: "button", className, "aria-describedby": descriptionId, onClick: () => onCtaActivate == null ? void 0 : onCtaActivate(card.url, () => {
-                }), children: card.title });
+              renderAction: (card, className, content) => {
+                if (isPreview) return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { type: "button", className, onClick: () => onCtaActivate == null ? void 0 : onCtaActivate(card.url, () => {
+                }), children: content });
                 if (isV4Intro) {
                   return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
                     "a",
                     {
                       className,
                       href: card.url,
-                      "aria-describedby": descriptionId,
                       "data-creator-native-link": "",
                       style: { WebkitTouchCallout: "default" },
-                      children: card.title
+                      children: content
                     }
                   );
                 }
-                return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { ...getNativeLinkProps(card.url, true), className, children: card.title });
+                return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { ...getNativeLinkProps(card.url, true), className, children: content });
               },
               renderSocial: (social, className, icon) => isPreview ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { href: social.url, className, "aria-label": social.platform || "Social profile", onClick: (event) => event.preventDefault(), children: icon }) : /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { ...getNativeLinkProps(social.url), className, "aria-label": social.platform || "Social profile", children: icon })
             }
@@ -3096,6 +3100,7 @@ function CreatorPageFlow({ link, settings, creatorName: ownerName, stage = "intr
   LandingPageViewer,
   MAX_CREATOR_PRIVACY_POLICY_LENGTH,
   ModernAudioPlayer,
+  WHITEHAT_V4_INTRO_BUTTON_LABEL,
   appendCreatorJourneySearch,
   creatorDisplayName,
   creatorJourneySettings,

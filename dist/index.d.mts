@@ -180,6 +180,7 @@ declare function AgeConfirmationModal({ isOpen, onConfirm, onCancel, confirmHref
 /** Every Whitehat variant shares the same verified two-page creator journey. */
 declare function creatorUsesTwoPageFlow(linkType: unknown): boolean;
 type CreatorPageStage = "intro" | "join";
+declare const WHITEHAT_V4_INTRO_BUTTON_LABEL = "Press and hold";
 declare function creatorDisplayName(settings: any, link: any): string;
 /** Retain repeated campaign parameters, without allowing the query to select a destination. */
 declare function appendCreatorJourneySearch(target: string, search: string): string;
@@ -215,11 +216,11 @@ declare function CreatorPageFlow({ link, settings, creatorName: ownerName, stage
 /** The same photo-card presentation is used by the public page and editor preview.
  * Navigation stays with the host renderer, including its existing tracked links.
  */
-declare function CreatorJourneyLayout({ settings, pageFooter, nativeLinkHint, renderAction, renderSocial, renderExtraSection }: {
+declare function CreatorJourneyLayout({ settings, pageFooter, nativeLinkSubtitle, renderAction, renderSocial, renderExtraSection }: {
     settings: any;
     pageFooter?: React.ReactNode;
-    nativeLinkHint?: boolean;
-    renderAction: (card: any, className: string, descriptionId?: string) => React.ReactNode;
+    nativeLinkSubtitle?: boolean;
+    renderAction: (card: any, className: string, content: React.ReactNode) => React.ReactNode;
     renderSocial: (social: any, className: string, icon: React.ReactNode) => React.ReactNode;
     renderExtraSection?: (key: "voice_note" | "gallery") => React.ReactNode;
 }): react_jsx_runtime.JSX.Element;
@@ -236,4 +237,4 @@ declare function CreatorPrivacyPolicy({ creatorName, domain, usesCloudflare, tem
     template?: string | null;
 }): react_jsx_runtime.JSX.Element;
 
-export { AgeConfirmationModal, type AgeConfirmationModalProps, type CTACard, type CTACardStyle, CTACardWithMechanisms, CreatorJourneyLayout, CreatorPageFlow, type CreatorPageFlowProps, type CreatorPageStage, CreatorPrivacyPolicy, type LandingPageSettings, LandingPageViewer, type LayoutSectionKey, type Link, MAX_CREATOR_PRIVACY_POLICY_LENGTH, ModernAudioPlayer, type SectionSpacing, type SocialLink, appendCreatorJourneySearch, creatorDisplayName, creatorJourneySettings, creatorPrivacyPolicyText, creatorUsesTwoPageFlow, defaultCreatorPrivacyTemplate };
+export { AgeConfirmationModal, type AgeConfirmationModalProps, type CTACard, type CTACardStyle, CTACardWithMechanisms, CreatorJourneyLayout, CreatorPageFlow, type CreatorPageFlowProps, type CreatorPageStage, CreatorPrivacyPolicy, type LandingPageSettings, LandingPageViewer, type LayoutSectionKey, type Link, MAX_CREATOR_PRIVACY_POLICY_LENGTH, ModernAudioPlayer, type SectionSpacing, type SocialLink, WHITEHAT_V4_INTRO_BUTTON_LABEL, appendCreatorJourneySearch, creatorDisplayName, creatorJourneySettings, creatorPrivacyPolicyText, creatorUsesTwoPageFlow, defaultCreatorPrivacyTemplate };

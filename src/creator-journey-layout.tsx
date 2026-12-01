@@ -7,16 +7,15 @@ import type { CreatorPageStage } from "./creator-page-flow-model";
 /** The same photo-card presentation is used by the public page and editor preview.
  * Navigation stays with the host renderer, including its existing tracked links.
  */
-export function CreatorJourneyLayout({ settings, pageFooter, nativeLinkHint = false, renderAction, renderSocial, renderExtraSection }: {
+export function CreatorJourneyLayout({ settings, pageFooter, nativeLinkSubtitle = false, renderAction, renderSocial, renderExtraSection }: {
   settings: any;
   pageFooter?: React.ReactNode;
-  nativeLinkHint?: boolean;
-  renderAction: (card: any, className: string, descriptionId?: string) => React.ReactNode;
+  nativeLinkSubtitle?: boolean;
+  renderAction: (card: any, className: string, content: React.ReactNode) => React.ReactNode;
   renderSocial: (social: any, className: string, icon: React.ReactNode) => React.ReactNode;
   renderExtraSection?: (key: "voice_note" | "gallery") => React.ReactNode;
 }) {
   const stage: CreatorPageStage = settings.__creator_journey_stage;
-  const actionHintId = React.useId();
   const sections = Array.isArray(settings.layout_sections) ? settings.layout_sections : ["header", "bio", "social_block", "voice_note", "cta_block", "gallery"];
   const enabled = (key: string) => sections.includes(key);
   const cards = enabled("cta_block") ? [...(settings.cta_cards || [])].sort((a: any, b: any) => (a.order || 0) - (b.order || 0)) : [];
@@ -46,6 +45,8 @@ export function CreatorJourneyLayout({ settings, pageFooter, nativeLinkHint = fa
       .hvj-handle{font-size:13px;color:rgba(255,255,255,.72);margin:4px 0 0;line-height:1.5}
       .hvj-tag{font-size:13px;color:rgba(255,255,255,.8);margin:8px 0 0;line-height:1.5}
       .hvj-button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:12px 22px;border-radius:999px;background:#fff;color:#0b0b0b;font-weight:600;font-size:15px;line-height:1.5;text-decoration:none;border:0;cursor:pointer;width:100%;max-width:360px}
+      .hvj-button-copy{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font-weight:700}
+      .hvj-button-subtitle{font-size:13px;font-weight:400}
       .hvj-button:focus-visible,.hvj-social:focus-visible{outline:2px solid #fff;outline-offset:4px}
       .hvj-socials{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:18px}
       .hvj-social{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:999px;background:#1a1a1a;border:1px solid #2a2a2a;color:#fff;text-decoration:none}
@@ -63,8 +64,11 @@ export function CreatorJourneyLayout({ settings, pageFooter, nativeLinkHint = fa
       </div>
     </div>
     {stage === "join" && enabled("bio") && settings.__creator_join_description && <p className="hvj-sub">{settings.__creator_join_description}</p>}
-    {cards.map((card: any) => <React.Fragment key={card.id}>{renderAction(card, "hvj-button", nativeLinkHint ? actionHintId : undefined)}</React.Fragment>)}
-    {nativeLinkHint && cards.length > 0 && <p className="hvj-sub" id={actionHintId}>On your phone, press and hold for your browser’s link menu.</p>}
+    {cards.map((card: any) => <React.Fragment key={card.id}>
+      {renderAction(card, "hvj-button", nativeLinkSubtitle
+        ? <span className="hvj-button-copy"><span>{card.title}</span><span className="hvj-button-subtitle">to open in your browser</span></span>
+        : card.title)}
+    </React.Fragment>)}
     {stage === "intro" && enabled("social_block") && socials.length > 0 && <nav className="hvj-socials" aria-label="Socials">{socials.map((social: any, index: number) => {
       const platform = String(social.platform || "").toLowerCase();
       const icon = /instagram/.test(platform) ? "mdi:instagram" : /snapchat/.test(platform) ? "ri:snapchat-fill" : /tiktok/.test(platform) ? "ic:baseline-tiktok" : social.icon || "mdi:link";
