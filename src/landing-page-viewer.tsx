@@ -2,6 +2,7 @@
 
 import { appendCreatorJourneySearch, creatorUsesTwoPageFlow } from "./creator-page-flow-model";
 import { CreatorJourneyLayout } from "./creator-journey-layout";
+import { CreatorNativeLink } from "./creator-native-link";
 import React, { useState, useEffect, useRef } from "react";
 
 import { Avatar } from "@heroui/react";
@@ -354,6 +355,7 @@ export function LandingPageViewer({
     if (!root) return;
 
     const prevent = (event: Event) => {
+      if (event.type === "contextmenu" && isV4Intro && event.target instanceof Element && event.target.closest("a[data-creator-native-link]")) return;
       event.preventDefault();
       event.stopPropagation();
     };
@@ -369,7 +371,7 @@ export function LandingPageViewer({
       root.removeEventListener("drop", prevent, { capture: true });
       root.removeEventListener("selectstart", prevent, { capture: true });
     };
-  }, [protectPublicContent]);
+  }, [protectPublicContent, isV4Intro]);
 
   const getSocialIconColor = (social: { icon?: string; platform?: string }) => {
     const value = `${social.platform || ""} ${social.icon || ""}`.toLowerCase();
@@ -1069,11 +1071,10 @@ useEffect(() => {
       <CreatorJourneyLayout settings={settings} pageFooter={pageFooter} nativeLinkSubtitle={isV4Intro}
       renderExtraSection={key => key === "voice_note" ? settings.voice_note_url ? voiceSection : null : hasGallery ? gallerySection : null}
       renderAction={(card, className, descriptionId) => {
-        if (isPreview) return <button type="button" className={className} aria-describedby={descriptionId} onClick={() => onCtaActivate?.(card.url, () => {})}>{card.title}</button>;
         if (isV4Intro) {
-          return <a className={className} href={card.url} data-creator-native-link="" aria-describedby={descriptionId}
-            style={{ WebkitTouchCallout: "default" } as React.CSSProperties}>{card.title}</a>;
+          return <CreatorNativeLink href={card.url} className={className} descriptionId={descriptionId}>{card.title}</CreatorNativeLink>;
         }
+        if (isPreview) return <button type="button" className={className} aria-describedby={descriptionId} onClick={() => onCtaActivate?.(card.url, () => {})}>{card.title}</button>;
         return <a {...getNativeLinkProps(card.url, true)} className={className}>{card.title}</a>;
       }}
       renderSocial={(social, className, icon) => isPreview

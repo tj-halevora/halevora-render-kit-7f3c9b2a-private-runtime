@@ -147,6 +147,28 @@ function CreatorJourneyLayout({ settings, pageFooter, nativeLinkSubtitle = false
   ] });
 }
 
+// src/creator-native-link.tsx
+import { jsx as jsx2 } from "react/jsx-runtime";
+function CreatorNativeLink({ href, className, descriptionId, children }) {
+  const preventActivation = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+  };
+  return /* @__PURE__ */ jsx2(
+    "a",
+    {
+      href,
+      className,
+      "data-creator-native-link": "",
+      "aria-describedby": descriptionId,
+      onClick: preventActivation,
+      onAuxClick: preventActivation,
+      style: { WebkitTouchCallout: "default" },
+      children
+    }
+  );
+}
+
 // src/landing-page-viewer.tsx
 import React9, { useState as useState8, useEffect as useEffect5, useRef as useRef2 } from "react";
 import { Avatar } from "@heroui/react";
@@ -161,7 +183,7 @@ import { useState, useRef, useEffect } from "react";
 import { Icon as Icon2 } from "@iconify/react";
 import { motion } from "framer-motion";
 import WaveSurfer from "wavesurfer.js";
-import { jsx as jsx2, jsxs as jsxs2 } from "react/jsx-runtime";
+import { jsx as jsx3, jsxs as jsxs2 } from "react/jsx-runtime";
 function ModernAudioPlayer({ src, theme = "dark" }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -246,7 +268,7 @@ function ModernAudioPlayer({ src, theme = "dark" }) {
         backgroundColor: isLightMode ? "#f1f5f9" : "rgba(255, 255, 255, 0.05)"
       },
       children: [
-        /* @__PURE__ */ jsx2(
+        /* @__PURE__ */ jsx3(
           motion.button,
           {
             whileTap: { scale: 0.95 },
@@ -257,7 +279,7 @@ function ModernAudioPlayer({ src, theme = "dark" }) {
               backgroundColor: brandAccent,
               boxShadow: "0 10px 24px rgba(94, 200, 214, 0.22)"
             },
-            children: isLoading ? /* @__PURE__ */ jsx2("div", { className: "w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" }) : /* @__PURE__ */ jsx2(
+            children: isLoading ? /* @__PURE__ */ jsx3("div", { className: "w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" }) : /* @__PURE__ */ jsx3(
               Icon2,
               {
                 icon: isPlaying ? "solar:pause-bold" : "solar:play-bold",
@@ -269,7 +291,7 @@ function ModernAudioPlayer({ src, theme = "dark" }) {
           }
         ),
         /* @__PURE__ */ jsxs2("div", { className: "flex-1 flex items-center gap-3", children: [
-          /* @__PURE__ */ jsx2(
+          /* @__PURE__ */ jsx3(
             "div",
             {
               ref: waveformRef,
@@ -277,7 +299,7 @@ function ModernAudioPlayer({ src, theme = "dark" }) {
               style: { minHeight: "32px" }
             }
           ),
-          /* @__PURE__ */ jsx2(
+          /* @__PURE__ */ jsx3(
             "span",
             {
               className: "text-xs font-medium tabular-nums min-w-[35px]",
@@ -302,7 +324,7 @@ import { Button } from "@heroui/react";
 import { Progress } from "@heroui/react";
 import { motion as motion2 } from "framer-motion";
 import { Icon as Icon3 } from "@iconify/react";
-import { Fragment as Fragment2, jsx as jsx3, jsxs as jsxs3 } from "react/jsx-runtime";
+import { Fragment as Fragment2, jsx as jsx4, jsxs as jsxs3 } from "react/jsx-runtime";
 function ClickToReveal({
   clicksRequired,
   buttonText,
@@ -321,17 +343,17 @@ function ClickToReveal({
   };
   const progress = clickCount / clicksRequired * 100;
   if (isRevealed) {
-    return /* @__PURE__ */ jsx3(Fragment2, { children });
+    return /* @__PURE__ */ jsx4(Fragment2, { children });
   }
   return /* @__PURE__ */ jsxs3("div", { className: "relative overflow-hidden rounded-xl", children: [
-    /* @__PURE__ */ jsx3("div", { className: "absolute inset-0 bg-black/10 z-[5] flex flex-col items-center justify-center px-4 py-4 rounded-xl", children: /* @__PURE__ */ jsxs3(
+    /* @__PURE__ */ jsx4("div", { className: "absolute inset-0 bg-black/10 z-[5] flex flex-col items-center justify-center px-4 py-4 rounded-xl", children: /* @__PURE__ */ jsxs3(
       motion2.div,
       {
         animate: clickCount > 0 ? { scale: [1, 1.1, 1] } : {},
         transition: { duration: 0.3 },
         className: "text-center space-y-2",
         children: [
-          /* @__PURE__ */ jsx3(
+          /* @__PURE__ */ jsx4(
             Icon3,
             {
               icon: "solar:click-bold-duotone",
@@ -340,7 +362,7 @@ function ClickToReveal({
             }
           ),
           /* @__PURE__ */ jsxs3("div", { className: "space-y-1", children: [
-            /* @__PURE__ */ jsx3("p", { className: "text-white font-semibold text-base drop-shadow-md", children: buttonText }),
+            /* @__PURE__ */ jsx4("p", { className: "text-white font-semibold text-base drop-shadow-md", children: buttonText }),
             /* @__PURE__ */ jsxs3("p", { className: "text-white/80 text-xs drop-shadow-sm", children: [
               clicksRequired - clickCount,
               " more ",
@@ -363,7 +385,7 @@ function ClickToReveal({
               ]
             }
           ),
-          /* @__PURE__ */ jsx3(
+          /* @__PURE__ */ jsx4(
             Progress,
             {
               value: progress,
@@ -378,7 +400,7 @@ function ClickToReveal({
         ]
       }
     ) }),
-    /* @__PURE__ */ jsx3("div", { className: "opacity-30 pointer-events-none", children })
+    /* @__PURE__ */ jsx4("div", { className: "opacity-30 pointer-events-none", children })
   ] });
 }
 
@@ -386,7 +408,7 @@ function ClickToReveal({
 import { useState as useState3, useEffect as useEffect2 } from "react";
 import { motion as motion3 } from "framer-motion";
 import { Icon as Icon4 } from "@iconify/react";
-import { Fragment as Fragment3, jsx as jsx4, jsxs as jsxs4 } from "react/jsx-runtime";
+import { Fragment as Fragment3, jsx as jsx5, jsxs as jsxs4 } from "react/jsx-runtime";
 function CountdownReveal({
   durationSeconds,
   message,
@@ -407,17 +429,17 @@ function CountdownReveal({
     return () => clearTimeout(timer);
   }, [secondsLeft]);
   if (isRevealed) {
-    return /* @__PURE__ */ jsx4(Fragment3, { children });
+    return /* @__PURE__ */ jsx5(Fragment3, { children });
   }
   return /* @__PURE__ */ jsxs4("div", { className: "relative overflow-hidden rounded-xl", children: [
-    /* @__PURE__ */ jsx4("div", { className: "absolute inset-0  bg-black/10 z-[5] flex flex-col items-center justify-center px-4 py-3 rounded-xl", children: /* @__PURE__ */ jsxs4(
+    /* @__PURE__ */ jsx5("div", { className: "absolute inset-0  bg-black/10 z-[5] flex flex-col items-center justify-center px-4 py-3 rounded-xl", children: /* @__PURE__ */ jsxs4(
       motion3.div,
       {
         animate: { scale: [1, 1.05, 1] },
         transition: { duration: 1, repeat: Infinity },
         className: "text-center space-y-1.5",
         children: [
-          /* @__PURE__ */ jsx4(
+          /* @__PURE__ */ jsx5(
             Icon4,
             {
               icon: "solar:clock-circle-bold-duotone",
@@ -426,8 +448,8 @@ function CountdownReveal({
             }
           ),
           /* @__PURE__ */ jsxs4("div", { className: "space-y-0.5", children: [
-            /* @__PURE__ */ jsx4("p", { className: "text-white font-semibold text-sm drop-shadow-md", children: message }),
-            /* @__PURE__ */ jsx4(
+            /* @__PURE__ */ jsx5("p", { className: "text-white font-semibold text-sm drop-shadow-md", children: message }),
+            /* @__PURE__ */ jsx5(
               motion3.div,
               {
                 initial: { scale: 1.2, opacity: 0 },
@@ -437,12 +459,12 @@ function CountdownReveal({
               },
               secondsLeft
             ),
-            /* @__PURE__ */ jsx4("p", { className: "text-white/80 text-xs drop-shadow-sm", children: "seconds remaining..." })
+            /* @__PURE__ */ jsx5("p", { className: "text-white/80 text-xs drop-shadow-sm", children: "seconds remaining..." })
           ] })
         ]
       }
     ) }),
-    /* @__PURE__ */ jsx4("div", { className: "opacity-30 pointer-events-none", children })
+    /* @__PURE__ */ jsx5("div", { className: "opacity-30 pointer-events-none", children })
   ] });
 }
 
@@ -450,7 +472,7 @@ function CountdownReveal({
 import { Chip } from "@heroui/react";
 import { Icon as Icon5 } from "@iconify/react";
 import { motion as motion4 } from "framer-motion";
-import { Fragment as Fragment4, jsx as jsx5 } from "react/jsx-runtime";
+import { Fragment as Fragment4, jsx as jsx6 } from "react/jsx-runtime";
 function ScarcityBadge({
   type,
   count,
@@ -464,13 +486,13 @@ function ScarcityBadge({
     }
     return isSlots ? `Only ${count}/${total} left!` : `${count} watching now`;
   };
-  return /* @__PURE__ */ jsx5(Fragment4, { children: isSlots ? /* @__PURE__ */ jsx5(
+  return /* @__PURE__ */ jsx6(Fragment4, { children: isSlots ? /* @__PURE__ */ jsx6(
     motion4.div,
     {
       initial: { opacity: 0, scale: 0.8 },
       animate: { opacity: 1, scale: 1 },
       className: "absolute top-2 left-2 z-[10]",
-      children: /* @__PURE__ */ jsx5(
+      children: /* @__PURE__ */ jsx6(
         Chip,
         {
           size: "sm",
@@ -479,18 +501,18 @@ function ScarcityBadge({
             base: "bg-black/70 text-white border border-white/15 shadow-[0_8px_22px_rgba(0,0,0,0.35)] backdrop-blur-md",
             content: "font-semibold"
           },
-          startContent: /* @__PURE__ */ jsx5(Icon5, { icon: "solar:fire-bold", width: 14 }),
+          startContent: /* @__PURE__ */ jsx6(Icon5, { icon: "solar:fire-bold", width: 14 }),
           children: getDisplayMessage()
         }
       )
     }
-  ) : /* @__PURE__ */ jsx5(
+  ) : /* @__PURE__ */ jsx6(
     motion4.div,
     {
       initial: { opacity: 0, scale: 0.8 },
       animate: { opacity: 1, scale: 1 },
       className: "absolute top-2 right-2 z-[10]",
-      children: /* @__PURE__ */ jsx5(
+      children: /* @__PURE__ */ jsx6(
         Chip,
         {
           variant: "flat",
@@ -499,7 +521,7 @@ function ScarcityBadge({
             base: "bg-black/70 text-white border border-white/15 shadow-[0_8px_22px_rgba(0,0,0,0.35)] backdrop-blur-md",
             content: "font-semibold"
           },
-          startContent: /* @__PURE__ */ jsx5("span", { className: "flex items-center", children: /* @__PURE__ */ jsx5(
+          startContent: /* @__PURE__ */ jsx6("span", { className: "flex items-center", children: /* @__PURE__ */ jsx6(
             motion4.span,
             {
               animate: { opacity: [1, 0.3, 1] },
@@ -519,7 +541,7 @@ import { useState as useState4 } from "react";
 import { Button as Button2 } from "@heroui/react";
 import { motion as motion5 } from "framer-motion";
 import { Icon as Icon6 } from "@iconify/react";
-import { Fragment as Fragment5, jsx as jsx6, jsxs as jsxs5 } from "react/jsx-runtime";
+import { Fragment as Fragment5, jsx as jsx7, jsxs as jsxs5 } from "react/jsx-runtime";
 function BlurOverlay({
   blurAmount,
   teaserText,
@@ -532,10 +554,10 @@ function BlurOverlay({
     onReveal();
   };
   if (isRevealed) {
-    return /* @__PURE__ */ jsx6(Fragment5, { children });
+    return /* @__PURE__ */ jsx7(Fragment5, { children });
   }
   return /* @__PURE__ */ jsxs5("div", { className: "relative overflow-hidden rounded-xl", children: [
-    /* @__PURE__ */ jsx6(
+    /* @__PURE__ */ jsx7(
       "div",
       {
         style: { filter: `blur(${blurAmount}px)` },
@@ -544,7 +566,7 @@ function BlurOverlay({
         children
       }
     ),
-    /* @__PURE__ */ jsx6(
+    /* @__PURE__ */ jsx7(
       "div",
       {
         className: "absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent z-[5] flex flex-col items-center justify-center px-4 py-3 rounded-xl cursor-default",
@@ -560,7 +582,7 @@ function BlurOverlay({
             animate: { y: 0, opacity: 1 },
             className: "text-center space-y-1.5",
             children: [
-              /* @__PURE__ */ jsx6(
+              /* @__PURE__ */ jsx7(
                 Icon6,
                 {
                   icon: "solar:eye-bold-duotone",
@@ -569,16 +591,16 @@ function BlurOverlay({
                 }
               ),
               /* @__PURE__ */ jsxs5("div", { className: "space-y-0.5", children: [
-                /* @__PURE__ */ jsx6("p", { className: "text-white font-semibold text-sm drop-shadow-md", children: teaserText }),
-                /* @__PURE__ */ jsx6("p", { className: "text-white/80 text-xs drop-shadow-sm", children: "Click below to reveal" })
+                /* @__PURE__ */ jsx7("p", { className: "text-white font-semibold text-sm drop-shadow-md", children: teaserText }),
+                /* @__PURE__ */ jsx7("p", { className: "text-white/80 text-xs drop-shadow-sm", children: "Click below to reveal" })
               ] }),
-              /* @__PURE__ */ jsx6(
+              /* @__PURE__ */ jsx7(
                 Button2,
                 {
                   size: "sm",
                   onPress: handleReveal,
                   className: "font-bold shadow-lg bg-[#5EC8D6] hover:bg-[#4FB6C4] text-[#08080A]",
-                  startContent: /* @__PURE__ */ jsx6(Icon6, { icon: "solar:eye-linear", width: 16 }),
+                  startContent: /* @__PURE__ */ jsx7(Icon6, { icon: "solar:eye-linear", width: 16 }),
                   children: "Reveal Now"
                 }
               )
@@ -595,7 +617,7 @@ import { useState as useState5, useEffect as useEffect3 } from "react";
 import { Progress as Progress2 } from "@heroui/react";
 import { motion as motion6 } from "framer-motion";
 import { Icon as Icon7 } from "@iconify/react";
-import { Fragment as Fragment6, jsx as jsx7, jsxs as jsxs6 } from "react/jsx-runtime";
+import { Fragment as Fragment6, jsx as jsx8, jsxs as jsxs6 } from "react/jsx-runtime";
 function ProgressBarReveal({
   durationSeconds,
   message,
@@ -625,11 +647,11 @@ function ProgressBarReveal({
     return () => clearInterval(timer);
   }, [durationSeconds]);
   if (isRevealed) {
-    return /* @__PURE__ */ jsx7(Fragment6, { children });
+    return /* @__PURE__ */ jsx8(Fragment6, { children });
   }
   return /* @__PURE__ */ jsxs6("div", { className: "relative overflow-hidden rounded-xl", children: [
-    /* @__PURE__ */ jsx7("div", { className: "absolute rounded-xl inset-0 backdrop-blur-sm bg-black/40 z-[5] flex items-center justify-center px-3 py-3", children: /* @__PURE__ */ jsxs6(motion6.div, { className: "text-center space-y-1 w-full max-w-[210px] mx-auto", children: [
-      /* @__PURE__ */ jsx7(
+    /* @__PURE__ */ jsx8("div", { className: "absolute rounded-xl inset-0 backdrop-blur-sm bg-black/40 z-[5] flex items-center justify-center px-3 py-3", children: /* @__PURE__ */ jsxs6(motion6.div, { className: "text-center space-y-1 w-full max-w-[210px] mx-auto", children: [
+      /* @__PURE__ */ jsx8(
         Icon7,
         {
           icon: "solar:hourglass-bold-duotone",
@@ -638,8 +660,8 @@ function ProgressBarReveal({
         }
       ),
       /* @__PURE__ */ jsxs6("div", { className: "space-y-1", children: [
-        /* @__PURE__ */ jsx7("p", { className: "text-white font-semibold text-sm drop-shadow-md", children: message }),
-        /* @__PURE__ */ jsx7(
+        /* @__PURE__ */ jsx8("p", { className: "text-white font-semibold text-sm drop-shadow-md", children: message }),
+        /* @__PURE__ */ jsx8(
           Progress2,
           {
             value: progress,
@@ -657,14 +679,14 @@ function ProgressBarReveal({
         ] })
       ] })
     ] }) }),
-    /* @__PURE__ */ jsx7("div", { className: "opacity-30 pointer-events-none", children })
+    /* @__PURE__ */ jsx8("div", { className: "opacity-30 pointer-events-none", children })
   ] });
 }
 
 // src/ctr-mechanisms/confetti-effect.tsx
 import { useEffect as useEffect4, useState as useState6 } from "react";
 import { motion as motion7 } from "framer-motion";
-import { jsx as jsx8 } from "react/jsx-runtime";
+import { jsx as jsx9 } from "react/jsx-runtime";
 function ConfettiEffect({ trigger, duration = 3e3 }) {
   const [particles, setParticles] = useState6([]);
   useEffect4(() => {
@@ -682,7 +704,7 @@ function ConfettiEffect({ trigger, duration = 3e3 }) {
     return () => clearTimeout(timer);
   }, [trigger, duration]);
   if (particles.length === 0) return null;
-  return /* @__PURE__ */ jsx8("div", { className: "fixed inset-0 pointer-events-none z-50 overflow-hidden", children: particles.map((particle) => /* @__PURE__ */ jsx8(
+  return /* @__PURE__ */ jsx9("div", { className: "fixed inset-0 pointer-events-none z-50 overflow-hidden", children: particles.map((particle) => /* @__PURE__ */ jsx9(
     motion7.div,
     {
       initial: {
@@ -710,7 +732,7 @@ function ConfettiEffect({ trigger, duration = 3e3 }) {
 
 // src/ctr-mechanisms/cta-card-with-mechanisms.tsx
 import { motion as motion8 } from "framer-motion";
-import { jsx as jsx9, jsxs as jsxs7 } from "react/jsx-runtime";
+import { jsx as jsx10, jsxs as jsxs7 } from "react/jsx-runtime";
 function CTACardWithMechanisms({
   card,
   onReveal,
@@ -734,7 +756,7 @@ function CTACardWithMechanisms({
       ${mechanisms.visual_effects.pulse_animation ? "animate-pulse" : ""}
       ${mechanisms.visual_effects.glow_effect ? "shadow-lg shadow-[rgba(94,200,214,0.38)]" : ""}
     `.trim();
-    content = /* @__PURE__ */ jsx9(
+    content = /* @__PURE__ */ jsx10(
       motion8.div,
       {
         animate: mechanisms.visual_effects.pulse_animation ? { scale: [1, 1.02, 1] } : {},
@@ -745,7 +767,7 @@ function CTACardWithMechanisms({
     );
   }
   if (((_c = mechanisms == null ? void 0 : mechanisms.click_to_reveal) == null ? void 0 : _c.enabled) && !isRevealed) {
-    content = /* @__PURE__ */ jsx9(
+    content = /* @__PURE__ */ jsx10(
       ClickToReveal,
       {
         clicksRequired: mechanisms.click_to_reveal.clicks_required,
@@ -755,7 +777,7 @@ function CTACardWithMechanisms({
       }
     );
   } else if (((_d = mechanisms == null ? void 0 : mechanisms.progress_bar) == null ? void 0 : _d.enabled) && !isRevealed) {
-    content = /* @__PURE__ */ jsx9(
+    content = /* @__PURE__ */ jsx10(
       ProgressBarReveal,
       {
         durationSeconds: mechanisms.progress_bar.duration_seconds,
@@ -765,7 +787,7 @@ function CTACardWithMechanisms({
       }
     );
   } else if (((_e = mechanisms == null ? void 0 : mechanisms.countdown_timer) == null ? void 0 : _e.enabled) && !isRevealed) {
-    content = /* @__PURE__ */ jsx9(
+    content = /* @__PURE__ */ jsx10(
       CountdownReveal,
       {
         durationSeconds: mechanisms.countdown_timer.duration_seconds,
@@ -775,7 +797,7 @@ function CTACardWithMechanisms({
       }
     );
   } else if (((_f = mechanisms == null ? void 0 : mechanisms.blur_preview) == null ? void 0 : _f.enabled) && !isRevealed) {
-    content = /* @__PURE__ */ jsx9(
+    content = /* @__PURE__ */ jsx10(
       BlurOverlay,
       {
         blurAmount: mechanisms.blur_preview.blur_amount,
@@ -793,7 +815,7 @@ function CTACardWithMechanisms({
     (_m = mechanisms == null ? void 0 : mechanisms.exclusive_badge) == null ? void 0 : _m.enabled
   ].filter(Boolean).length > 1;
   return /* @__PURE__ */ jsxs7("div", { className: "relative overflow-hidden rounded-2xl", children: [
-    showBadges && ((_n = mechanisms == null ? void 0 : mechanisms.limited_slots) == null ? void 0 : _n.enabled) && /* @__PURE__ */ jsx9(
+    showBadges && ((_n = mechanisms == null ? void 0 : mechanisms.limited_slots) == null ? void 0 : _n.enabled) && /* @__PURE__ */ jsx10(
       ScarcityBadge,
       {
         type: "slots",
@@ -802,20 +824,20 @@ function CTACardWithMechanisms({
         message: mechanisms.limited_slots.message
       }
     ),
-    showBadges && ((_o = mechanisms == null ? void 0 : mechanisms.live_viewers) == null ? void 0 : _o.enabled) && /* @__PURE__ */ jsx9(
+    showBadges && ((_o = mechanisms == null ? void 0 : mechanisms.live_viewers) == null ? void 0 : _o.enabled) && /* @__PURE__ */ jsx10(
       ScarcityBadge,
       {
         type: "viewers",
         count: mechanisms.live_viewers.count
       }
     ),
-    showBadges && ((_p = mechanisms == null ? void 0 : mechanisms.exclusive_badge) == null ? void 0 : _p.enabled) && /* @__PURE__ */ jsx9(
+    showBadges && ((_p = mechanisms == null ? void 0 : mechanisms.exclusive_badge) == null ? void 0 : _p.enabled) && /* @__PURE__ */ jsx10(
       motion8.div,
       {
         initial: { opacity: 0, scale: 0.8 },
         animate: { opacity: 1, scale: 1 },
         className: `absolute z-[10] ${hasMultipleBadges ? "bottom-3 left-3" : "top-3 left-3"}`,
-        children: /* @__PURE__ */ jsx9(
+        children: /* @__PURE__ */ jsx10(
           Chip2,
           {
             color: "default",
@@ -825,7 +847,7 @@ function CTACardWithMechanisms({
               base: "border border-white/10 bg-black/70 px-1.5 text-white shadow-[0_8px_22px_rgba(0,0,0,0.35)] backdrop-blur-md",
               content: "text-[12px] font-semibold text-white"
             },
-            startContent: /* @__PURE__ */ jsx9(
+            startContent: /* @__PURE__ */ jsx10(
               Icon8,
               {
                 icon: "solar:crown-bold",
@@ -839,14 +861,14 @@ function CTACardWithMechanisms({
       }
     ),
     content,
-    /* @__PURE__ */ jsx9(ConfettiEffect, { trigger: showConfetti })
+    /* @__PURE__ */ jsx10(ConfettiEffect, { trigger: showConfetti })
   ] });
 }
 
 // src/ctr-mechanisms/age-confirmation-modal.tsx
 import { motion as motion9 } from "framer-motion";
 import { ButtonGlass } from "shadcn-glass-ui/components";
-import { Fragment as Fragment7, jsx as jsx10, jsxs as jsxs8 } from "react/jsx-runtime";
+import { Fragment as Fragment7, jsx as jsx11, jsxs as jsxs8 } from "react/jsx-runtime";
 function AgeConfirmationModal({
   isOpen,
   onConfirm,
@@ -886,11 +908,11 @@ function AgeConfirmationModal({
     }
   };
   if (!isOpen) {
-    return /* @__PURE__ */ jsx10(Fragment7, { children });
+    return /* @__PURE__ */ jsx11(Fragment7, { children });
   }
   return /* @__PURE__ */ jsxs8("div", { className: "relative overflow-hidden rounded-2xl", style: roundedClipStyle, children: [
-    /* @__PURE__ */ jsx10("div", { className: "pointer-events-none opacity-20", children }),
-    /* @__PURE__ */ jsx10(
+    /* @__PURE__ */ jsx11("div", { className: "pointer-events-none opacity-20", children }),
+    /* @__PURE__ */ jsx11(
       "div",
       {
         className: "absolute inset-0 bg-gradient-to-t from-black via-black/90 to-black/75 z-[5] flex flex-col items-center justify-center px-4 py-3 rounded-2xl",
@@ -902,9 +924,9 @@ function AgeConfirmationModal({
             animate: { y: 0, opacity: 1 },
             className: "flex flex-col items-center text-center",
             children: [
-              /* @__PURE__ */ jsx10("div", { children: /* @__PURE__ */ jsx10("p", { className: "text-center text-sm font-semibold text-white drop-shadow-md", children: "Adult Content (18+)" }) }),
+              /* @__PURE__ */ jsx11("div", { children: /* @__PURE__ */ jsx11("p", { className: "text-center text-sm font-semibold text-white drop-shadow-md", children: "Adult Content (18+)" }) }),
               /* @__PURE__ */ jsxs8("div", { className: "mt-2 flex justify-center gap-2.5", style: glassVars, children: [
-                confirmHref ? /* @__PURE__ */ jsx10(
+                confirmHref ? /* @__PURE__ */ jsx11(
                   "a",
                   {
                     href: confirmHref,
@@ -914,7 +936,7 @@ function AgeConfirmationModal({
                     className: confirmButtonClass,
                     children: "I'm 18+"
                   }
-                ) : /* @__PURE__ */ jsx10(
+                ) : /* @__PURE__ */ jsx11(
                   "button",
                   {
                     type: "button",
@@ -923,7 +945,7 @@ function AgeConfirmationModal({
                     children: "I'm 18+"
                   }
                 ),
-                /* @__PURE__ */ jsx10(
+                /* @__PURE__ */ jsx11(
                   ButtonGlass,
                   {
                     className: "h-9 min-w-[72px] border-0 px-4 text-sm font-bold",
@@ -943,7 +965,7 @@ function AgeConfirmationModal({
 }
 
 // src/landing-page-viewer.tsx
-import { Fragment as Fragment8, jsx as jsx11, jsxs as jsxs9 } from "react/jsx-runtime";
+import { Fragment as Fragment8, jsx as jsx12, jsxs as jsxs9 } from "react/jsx-runtime";
 var CONTENT_VERTICAL_OFFSET_KEY = "__content_vertical_offset";
 var MIN_CONTENT_VERTICAL_OFFSET = 0;
 var MAX_CONTENT_VERTICAL_OFFSET = 320;
@@ -979,11 +1001,11 @@ function CTAUrgencyBadge({
   const time = `${hours > 0 ? `${hours}h ` : ""}${minutes}m ${String(seconds).padStart(2, "0")}s`;
   const fallbackText = `${label || "FREE"} ends in ${time}`;
   const text = message && message.trim().length > 0 ? message.replace(/\{time\}/gi, time).replace(/\{label\}/gi, label || "FREE") : fallbackText;
-  return /* @__PURE__ */ jsx11(
+  return /* @__PURE__ */ jsx12(
     "div",
     {
       className: `mt-2 inline-flex max-w-full items-center px-1 py-0.5 text-sm font-extrabold leading-none ${className}`,
-      children: /* @__PURE__ */ jsx11(
+      children: /* @__PURE__ */ jsx12(
         "span",
         {
           className: "truncate text-[#5EC8D6]",
@@ -1183,6 +1205,7 @@ function LandingPageViewer({
     const root = viewerRootRef.current;
     if (!root) return;
     const prevent = (event) => {
+      if (event.type === "contextmenu" && isV4Intro && event.target instanceof Element && event.target.closest("a[data-creator-native-link]")) return;
       event.preventDefault();
       event.stopPropagation();
     };
@@ -1196,7 +1219,7 @@ function LandingPageViewer({
       root.removeEventListener("drop", prevent, { capture: true });
       root.removeEventListener("selectstart", prevent, { capture: true });
     };
-  }, [protectPublicContent]);
+  }, [protectPublicContent, isV4Intro]);
   const getSocialIconColor = (social) => {
     const value = `${social.platform || ""} ${social.icon || ""}`.toLowerCase();
     if (value.includes("snapchat")) return "#FFFC00";
@@ -1440,7 +1463,7 @@ function LandingPageViewer({
     var _a2;
     if (!hasProfileSignals) return null;
     const signalClass = "inline-flex items-center gap-1 whitespace-nowrap text-[11px] font-semibold leading-none sm:text-xs";
-    const divider = /* @__PURE__ */ jsx11(
+    const divider = /* @__PURE__ */ jsx12(
       "span",
       {
         "aria-hidden": "true",
@@ -1453,7 +1476,7 @@ function LandingPageViewer({
     if (settings.show_active_now) {
       signals.push(
         /* @__PURE__ */ jsxs9("span", { className: signalClass, children: [
-          /* @__PURE__ */ jsx11("span", { className: "halevora-active-dot h-2.5 w-2.5 rounded-full bg-[#22C55E]" }),
+          /* @__PURE__ */ jsx12("span", { className: "halevora-active-dot h-2.5 w-2.5 rounded-full bg-[#22C55E]" }),
           "Online"
         ] }, "active")
       );
@@ -1461,7 +1484,7 @@ function LandingPageViewer({
     if (settings.show_location && visitorLocationLabel) {
       signals.push(
         /* @__PURE__ */ jsxs9("span", { className: signalClass, children: [
-          /* @__PURE__ */ jsx11(Icon9, { icon: "solar:map-point-bold", width: 14 }),
+          /* @__PURE__ */ jsx12(Icon9, { icon: "solar:map-point-bold", width: 14 }),
           visitorLocationLabel
         ] }, "location")
       );
@@ -1469,17 +1492,17 @@ function LandingPageViewer({
     if (settings.show_response_time && ((_a2 = settings.response_time_text) == null ? void 0 : _a2.trim())) {
       signals.push(
         /* @__PURE__ */ jsxs9("span", { className: signalClass, children: [
-          /* @__PURE__ */ jsx11(Icon9, { icon: "solar:clock-circle-bold", width: 14 }),
+          /* @__PURE__ */ jsx12(Icon9, { icon: "solar:clock-circle-bold", width: 14 }),
           settings.response_time_text.trim()
         ] }, "response")
       );
     }
-    return /* @__PURE__ */ jsx11(
+    return /* @__PURE__ */ jsx12(
       "div",
       {
         className: "flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 px-2 text-center",
         style: { color: themeColors.textPrimary },
-        children: signals.map((signal, index) => /* @__PURE__ */ jsx11(React9.Fragment, { children: signal }, index))
+        children: signals.map((signal, index) => /* @__PURE__ */ jsx12(React9.Fragment, { children: signal }, index))
       }
     );
   };
@@ -1587,7 +1610,7 @@ function LandingPageViewer({
     return "h-[320px] md:h-[320px]";
   })();
   const heroHeightStyle = (isFullMode || isVideoMode) && settings.header_image_height ? { height: `${settings.header_image_height}px` } : void 0;
-  const voiceSection = /* @__PURE__ */ jsx11(Fragment8, { children: isSectionEnabled("voice_note") && settings.voice_note_url && /* @__PURE__ */ jsx11(
+  const voiceSection = /* @__PURE__ */ jsx12(Fragment8, { children: isSectionEnabled("voice_note") && settings.voice_note_url && /* @__PURE__ */ jsx12(
     motion10.div,
     {
       initial: { opacity: 0, y: 10 },
@@ -1597,7 +1620,7 @@ function LandingPageViewer({
         "voice_note"
       )}`,
       style: { order: getSectionOrder("voice_note") },
-      children: /* @__PURE__ */ jsx11(
+      children: /* @__PURE__ */ jsx12(
         ModernAudioPlayer,
         {
           src: settings.voice_note_url,
@@ -1606,7 +1629,7 @@ function LandingPageViewer({
       )
     }
   ) });
-  const lightboxSection = /* @__PURE__ */ jsx11(Fragment8, { children: lightboxUrl && /* @__PURE__ */ jsx11(
+  const lightboxSection = /* @__PURE__ */ jsx12(Fragment8, { children: lightboxUrl && /* @__PURE__ */ jsx12(
     "div",
     {
       className: "fixed inset-0 z-[9999] flex items-center justify-center bg-black/80",
@@ -1617,7 +1640,7 @@ function LandingPageViewer({
           className: "max-w-3xl max-h-[90vh] px-4",
           onClick: (e) => e.stopPropagation(),
           children: [
-            /* @__PURE__ */ jsx11(
+            /* @__PURE__ */ jsx12(
               "img",
               {
                 src: lightboxUrl,
@@ -1625,7 +1648,7 @@ function LandingPageViewer({
                 className: "w-full h-full object-contain rounded-2xl"
               }
             ),
-            /* @__PURE__ */ jsx11("div", { className: "mt-3 flex justify-center", children: /* @__PURE__ */ jsx11(
+            /* @__PURE__ */ jsx12("div", { className: "mt-3 flex justify-center", children: /* @__PURE__ */ jsx12(
               "button",
               {
                 type: "button",
@@ -1640,7 +1663,7 @@ function LandingPageViewer({
     }
   ) });
   const gallerySection = /* @__PURE__ */ jsxs9(Fragment8, { children: [
-    isSectionEnabled("gallery") && hasGallery && /* @__PURE__ */ jsx11(
+    isSectionEnabled("gallery") && hasGallery && /* @__PURE__ */ jsx12(
       motion10.div,
       {
         initial: { opacity: 0, y: 10 },
@@ -1677,13 +1700,13 @@ function LandingPageViewer({
             galleryTouchStartX.current = null;
           };
           return /* @__PURE__ */ jsxs9(Fragment8, { children: [
-            /* @__PURE__ */ jsx11(
+            /* @__PURE__ */ jsx12(
               "div",
               {
                 className: "relative w-full flex items-center justify-center",
                 onTouchStart: handleTouchStart,
                 onTouchEnd: handleTouchEnd,
-                children: /* @__PURE__ */ jsx11("div", { className: "relative w-full max-w-md h-64 sm:h-72 overflow-visible flex items-center justify-center", children: (() => {
+                children: /* @__PURE__ */ jsx12("div", { className: "relative w-full max-w-md h-64 sm:h-72 overflow-visible flex items-center justify-center", children: (() => {
                   const cards = [];
                   for (let offset = -2; offset <= 2; offset++) {
                     const imgIndex = (index + offset + total) % total;
@@ -1696,7 +1719,7 @@ function LandingPageViewer({
                     const blur = isActive ? "none" : "blur(3px)";
                     const zIndex = 20 - absOffset;
                     cards.push(
-                      /* @__PURE__ */ jsx11(
+                      /* @__PURE__ */ jsx12(
                         "div",
                         {
                           className: "absolute rounded-3xl overflow-hidden shadow-2xl bg-default-100 cursor-pointer transition-all duration-300 ease-out",
@@ -1715,7 +1738,7 @@ function LandingPageViewer({
                               setActiveGalleryIndex(imgIndex);
                             }
                           },
-                          children: /* @__PURE__ */ jsx11(
+                          children: /* @__PURE__ */ jsx12(
                             "img",
                             {
                               src: url,
@@ -1733,7 +1756,7 @@ function LandingPageViewer({
                 })() })
               }
             ),
-            total > 1 && /* @__PURE__ */ jsx11("div", { className: "mt-5 flex justify-center gap-1.5", children: galleryImages.map((url, dotIndex) => /* @__PURE__ */ jsx11(
+            total > 1 && /* @__PURE__ */ jsx12("div", { className: "mt-5 flex justify-center gap-1.5", children: galleryImages.map((url, dotIndex) => /* @__PURE__ */ jsx12(
               "button",
               {
                 type: "button",
@@ -1762,7 +1785,7 @@ function LandingPageViewer({
         onDropCapture: preventContentSave,
         style: contentProtectionStyle,
         children: [
-          /* @__PURE__ */ jsx11(
+          /* @__PURE__ */ jsx12(
             CreatorJourneyLayout,
             {
               settings,
@@ -1770,24 +1793,14 @@ function LandingPageViewer({
               nativeLinkSubtitle: isV4Intro,
               renderExtraSection: (key) => key === "voice_note" ? settings.voice_note_url ? voiceSection : null : hasGallery ? gallerySection : null,
               renderAction: (card, className, descriptionId) => {
-                if (isPreview) return /* @__PURE__ */ jsx11("button", { type: "button", className, "aria-describedby": descriptionId, onClick: () => onCtaActivate == null ? void 0 : onCtaActivate(card.url, () => {
-                }), children: card.title });
                 if (isV4Intro) {
-                  return /* @__PURE__ */ jsx11(
-                    "a",
-                    {
-                      className,
-                      href: card.url,
-                      "data-creator-native-link": "",
-                      "aria-describedby": descriptionId,
-                      style: { WebkitTouchCallout: "default" },
-                      children: card.title
-                    }
-                  );
+                  return /* @__PURE__ */ jsx12(CreatorNativeLink, { href: card.url, className, descriptionId, children: card.title });
                 }
-                return /* @__PURE__ */ jsx11("a", { ...getNativeLinkProps(card.url, true), className, children: card.title });
+                if (isPreview) return /* @__PURE__ */ jsx12("button", { type: "button", className, "aria-describedby": descriptionId, onClick: () => onCtaActivate == null ? void 0 : onCtaActivate(card.url, () => {
+                }), children: card.title });
+                return /* @__PURE__ */ jsx12("a", { ...getNativeLinkProps(card.url, true), className, children: card.title });
               },
-              renderSocial: (social, className, icon) => isPreview ? /* @__PURE__ */ jsx11("a", { href: social.url, className, "aria-label": social.platform || "Social profile", onClick: (event) => event.preventDefault(), children: icon }) : /* @__PURE__ */ jsx11("a", { ...getNativeLinkProps(social.url), className, "aria-label": social.platform || "Social profile", children: icon })
+              renderSocial: (social, className, icon) => isPreview ? /* @__PURE__ */ jsx12("a", { href: social.url, className, "aria-label": social.platform || "Social profile", onClick: (event) => event.preventDefault(), children: icon }) : /* @__PURE__ */ jsx12("a", { ...getNativeLinkProps(social.url), className, "aria-label": social.platform || "Social profile", children: icon })
             }
           ),
           isSectionEnabled("gallery") && lightboxSection
@@ -1806,7 +1819,7 @@ function LandingPageViewer({
       className: `min-h-[100dvh] flex items-start ${isVideoBackgroundMode ? "md:items-start" : "md:items-center"} justify-center relative overflow-hidden`,
       style: contentProtectionStyle,
       children: [
-        /* @__PURE__ */ jsx11("style", { children: `
+        /* @__PURE__ */ jsx12("style", { children: `
           @keyframes halevoraCtaBounce {
             0%, 100% { transform: translateY(0) scale(1); }
             38% { transform: translateY(-7px) scale(1.026); }
@@ -1849,7 +1862,7 @@ function LandingPageViewer({
           }
         ` }),
         (isFullMode || isVideoMode || isVideoBackgroundMode) && (heroPoster || usesMotionVideo && settings.header_video_url) ? /* @__PURE__ */ jsxs9("div", { className: "hidden md:block absolute inset-0 z-0 pointer-events-none overflow-hidden", children: [
-          usesMotionVideo && settings.header_video_url && enableMotionVideo ? /* @__PURE__ */ jsx11(
+          usesMotionVideo && settings.header_video_url && enableMotionVideo ? /* @__PURE__ */ jsx12(
             "video",
             {
               src: settings.header_video_url,
@@ -1862,7 +1875,7 @@ function LandingPageViewer({
               "aria-hidden": "true",
               className: "absolute inset-0 h-full w-full object-cover scale-110 opacity-55"
             }
-          ) : heroPoster ? /* @__PURE__ */ jsx11(
+          ) : heroPoster ? /* @__PURE__ */ jsx12(
             "img",
             {
               src: heroPoster,
@@ -1871,7 +1884,7 @@ function LandingPageViewer({
               className: `absolute inset-0 h-full w-full object-cover scale-110 opacity-65 ${usesMotionVideo ? "" : "blur-3xl"}`
             }
           ) : null,
-          /* @__PURE__ */ jsx11(
+          /* @__PURE__ */ jsx12(
             "div",
             {
               className: "absolute inset-0",
@@ -1891,7 +1904,7 @@ function LandingPageViewer({
             },
             children: [
               isVideoBackgroundMode && settings.header_video_url ? /* @__PURE__ */ jsxs9("div", { className: "absolute inset-0 z-0 overflow-hidden", children: [
-                heroPoster ? /* @__PURE__ */ jsx11(
+                heroPoster ? /* @__PURE__ */ jsx12(
                   "img",
                   {
                     src: heroPoster,
@@ -1903,7 +1916,7 @@ function LandingPageViewer({
                     fetchPriority: "high"
                   }
                 ) : null,
-                enableMotionVideo ? /* @__PURE__ */ jsx11(
+                enableMotionVideo ? /* @__PURE__ */ jsx12(
                   "video",
                   {
                     ref: heroVideoRef,
@@ -1918,8 +1931,8 @@ function LandingPageViewer({
                     className: `absolute inset-0 h-full w-full object-cover transition-opacity duration-200 ${heroVideoReady ? "opacity-100" : "opacity-0"}`
                   }
                 ) : null,
-                /* @__PURE__ */ jsx11("div", { className: "absolute inset-0 bg-black/55" }),
-                /* @__PURE__ */ jsx11(
+                /* @__PURE__ */ jsx12("div", { className: "absolute inset-0 bg-black/55" }),
+                /* @__PURE__ */ jsx12(
                   "div",
                   {
                     className: "absolute inset-x-0 bottom-0 h-56 pointer-events-none",
@@ -1929,7 +1942,7 @@ function LandingPageViewer({
                   }
                 )
               ] }) : null,
-              isFullMode || isVideoMode ? /* @__PURE__ */ jsx11(
+              isFullMode || isVideoMode ? /* @__PURE__ */ jsx12(
                 motion10.div,
                 {
                   initial: { opacity: 0 },
@@ -1945,7 +1958,7 @@ function LandingPageViewer({
                       else if (focus === "bottom") focusClass = "object-bottom";
                       return /* @__PURE__ */ jsxs9(Fragment8, { children: [
                         /* @__PURE__ */ jsxs9("div", { className: "relative w-full h-full overflow-hidden", children: [
-                          heroPoster ? /* @__PURE__ */ jsx11(
+                          heroPoster ? /* @__PURE__ */ jsx12(
                             "img",
                             {
                               src: heroPoster,
@@ -1956,7 +1969,7 @@ function LandingPageViewer({
                               fetchPriority: "high"
                             }
                           ) : null,
-                          enableMotionVideo ? /* @__PURE__ */ jsx11(
+                          enableMotionVideo ? /* @__PURE__ */ jsx12(
                             "video",
                             {
                               ref: heroVideoRef,
@@ -1972,7 +1985,7 @@ function LandingPageViewer({
                             }
                           ) : null
                         ] }),
-                        /* @__PURE__ */ jsx11(
+                        /* @__PURE__ */ jsx12(
                           "div",
                           {
                             className: "absolute inset-x-0 bottom-0 h-48 pointer-events-none",
@@ -1983,7 +1996,7 @@ function LandingPageViewer({
                         )
                       ] });
                     }
-                    return /* @__PURE__ */ jsx11("div", { className: "w-full h-full bg-default-100 flex items-center justify-center", children: /* @__PURE__ */ jsx11(
+                    return /* @__PURE__ */ jsx12("div", { className: "w-full h-full bg-default-100 flex items-center justify-center", children: /* @__PURE__ */ jsx12(
                       Icon9,
                       {
                         icon: "solar:clapperboard-play-bold-duotone",
@@ -1991,7 +2004,7 @@ function LandingPageViewer({
                       }
                     ) });
                   })() : settings.avatar_url ? /* @__PURE__ */ jsxs9(Fragment8, { children: [
-                    /* @__PURE__ */ jsx11("div", { className: "relative w-full h-full overflow-hidden", children: /* @__PURE__ */ jsx11(
+                    /* @__PURE__ */ jsx12("div", { className: "relative w-full h-full overflow-hidden", children: /* @__PURE__ */ jsx12(
                       "img",
                       {
                         src: settings.avatar_url,
@@ -1999,7 +2012,7 @@ function LandingPageViewer({
                         className: "w-full h-full object-cover object-center"
                       }
                     ) }),
-                    /* @__PURE__ */ jsx11(
+                    /* @__PURE__ */ jsx12(
                       "div",
                       {
                         className: "absolute inset-x-0 bottom-0 h-32 pointer-events-none",
@@ -2008,7 +2021,7 @@ function LandingPageViewer({
                         }
                       }
                     )
-                  ] }) : /* @__PURE__ */ jsx11("div", { className: "w-full h-full bg-default-100 flex items-center justify-center", children: /* @__PURE__ */ jsx11(
+                  ] }) : /* @__PURE__ */ jsx12("div", { className: "w-full h-full bg-default-100 flex items-center justify-center", children: /* @__PURE__ */ jsx12(
                     Icon9,
                     {
                       icon: "solar:user-bold-duotone",
@@ -2016,8 +2029,8 @@ function LandingPageViewer({
                     }
                   ) })
                 }
-              ) : /* @__PURE__ */ jsx11("div", { className: "w-full pt-8" }),
-              /* @__PURE__ */ jsx11(
+              ) : /* @__PURE__ */ jsx12("div", { className: "w-full pt-8" }),
+              /* @__PURE__ */ jsx12(
                 "div",
                 {
                   className: `flex-1 flex flex-col items-center px-4 sm:px-6 md:px-8 relative z-10 ${pageFooter ? "pb-6" : "pb-[calc(4rem+env(safe-area-inset-bottom))] sm:pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-16"}`,
@@ -2025,7 +2038,7 @@ function LandingPageViewer({
                     marginTop: isFullMode ? "0" : "0",
                     transform: contentVerticalOffset ? `translateY(${contentVerticalOffset}px)` : void 0
                   },
-                  children: /* @__PURE__ */ jsx11("div", { className: "w-full max-w-md", children: /* @__PURE__ */ jsxs9("div", { className: "flex flex-col items-center gap-4", children: [
+                  children: /* @__PURE__ */ jsx12("div", { className: "w-full max-w-md", children: /* @__PURE__ */ jsxs9("div", { className: "flex flex-col items-center gap-4", children: [
                     (isFullMode || isVideoMode) && isSectionEnabled("header") && /* @__PURE__ */ jsxs9(
                       motion10.div,
                       {
@@ -2038,7 +2051,7 @@ function LandingPageViewer({
                         style: { order: getSectionOrder("header") },
                         children: [
                           /* @__PURE__ */ jsxs9("div", { className: "flex items-center gap-2", children: [
-                            /* @__PURE__ */ jsx11(
+                            /* @__PURE__ */ jsx12(
                               "h1",
                               {
                                 className: "text-2xl sm:text-3xl font-bold",
@@ -2046,14 +2059,14 @@ function LandingPageViewer({
                                 children: settings.display_name || link.title || "Profile"
                               }
                             ),
-                            settings.verified_badge && /* @__PURE__ */ jsx11(Fragment8, { children: settings.verified_badge_style === "solid" ? /* @__PURE__ */ jsx11(
+                            settings.verified_badge && /* @__PURE__ */ jsx12(Fragment8, { children: settings.verified_badge_style === "solid" ? /* @__PURE__ */ jsx12(
                               Icon9,
                               {
                                 icon: "solar:verified-check-bold",
                                 width: 24,
                                 style: { color: brandAccent }
                               }
-                            ) : /* @__PURE__ */ jsx11(
+                            ) : /* @__PURE__ */ jsx12(
                               Chip3,
                               {
                                 size: "sm",
@@ -2062,7 +2075,7 @@ function LandingPageViewer({
                                   base: "bg-[#5EC8D6]/12 border border-[#5EC8D6]/25",
                                   content: "text-[#5EC8D6] font-semibold"
                                 },
-                                startContent: /* @__PURE__ */ jsx11(
+                                startContent: /* @__PURE__ */ jsx12(
                                   Icon9,
                                   {
                                     icon: "solar:verified-check-bold",
@@ -2090,15 +2103,15 @@ function LandingPageViewer({
                         ]
                       }
                     ),
-                    showAvatarMedia && /* @__PURE__ */ jsx11(
+                    showAvatarMedia && /* @__PURE__ */ jsx12(
                       motion10.div,
                       {
                         initial: { scale: 0.8 },
                         animate: { scale: 1 },
                         transition: { delay: 0.1, duration: 0.3 },
                         className: "relative",
-                        children: /* @__PURE__ */ jsx11("div", { className: "rounded-full", children: isVideoBackgroundMode && settings.header_video_url ? /* @__PURE__ */ jsxs9("div", { className: "relative h-32 w-32 overflow-hidden rounded-full bg-default-100", children: [
-                          heroPoster ? /* @__PURE__ */ jsx11(
+                        children: /* @__PURE__ */ jsx12("div", { className: "rounded-full", children: isVideoBackgroundMode && settings.header_video_url ? /* @__PURE__ */ jsxs9("div", { className: "relative h-32 w-32 overflow-hidden rounded-full bg-default-100", children: [
+                          heroPoster ? /* @__PURE__ */ jsx12(
                             "img",
                             {
                               src: heroPoster,
@@ -2109,7 +2122,7 @@ function LandingPageViewer({
                               fetchPriority: "high"
                             }
                           ) : null,
-                          enableMotionVideo ? /* @__PURE__ */ jsx11(
+                          enableMotionVideo ? /* @__PURE__ */ jsx12(
                             "video",
                             {
                               ref: avatarVideoRef,
@@ -2124,21 +2137,21 @@ function LandingPageViewer({
                               className: "absolute inset-0 h-full w-full object-cover"
                             }
                           ) : null,
-                          !heroPoster && !enableMotionVideo ? /* @__PURE__ */ jsx11("div", { className: "flex h-full w-full items-center justify-center", children: /* @__PURE__ */ jsx11(
+                          !heroPoster && !enableMotionVideo ? /* @__PURE__ */ jsx12("div", { className: "flex h-full w-full items-center justify-center", children: /* @__PURE__ */ jsx12(
                             Icon9,
                             {
                               icon: "solar:clapperboard-play-bold-duotone",
                               className: "h-16 w-16 text-default-500"
                             }
                           ) }) : null
-                        ] }) : /* @__PURE__ */ jsx11(
+                        ] }) : /* @__PURE__ */ jsx12(
                           Avatar,
                           {
                             src: settings.avatar_url || void 0,
                             alt: settings.display_name || link.title || "Profile",
                             className: "w-32 h-32 text-large",
                             showFallback: true,
-                            fallback: /* @__PURE__ */ jsx11(
+                            fallback: /* @__PURE__ */ jsx12(
                               Icon9,
                               {
                                 icon: "solar:user-bold-duotone",
@@ -2161,7 +2174,7 @@ function LandingPageViewer({
                         style: { order: getSectionOrder("header") },
                         children: [
                           /* @__PURE__ */ jsxs9("div", { className: "flex items-center gap-2", children: [
-                            /* @__PURE__ */ jsx11(
+                            /* @__PURE__ */ jsx12(
                               "h1",
                               {
                                 className: "text-2xl sm:text-3xl font-bold",
@@ -2169,14 +2182,14 @@ function LandingPageViewer({
                                 children: settings.display_name || link.title || "Profile"
                               }
                             ),
-                            settings.verified_badge && /* @__PURE__ */ jsx11(Fragment8, { children: settings.verified_badge_style === "solid" ? /* @__PURE__ */ jsx11(
+                            settings.verified_badge && /* @__PURE__ */ jsx12(Fragment8, { children: settings.verified_badge_style === "solid" ? /* @__PURE__ */ jsx12(
                               Icon9,
                               {
                                 icon: "solar:verified-check-bold",
                                 width: 24,
                                 style: { color: brandAccent }
                               }
-                            ) : /* @__PURE__ */ jsx11(
+                            ) : /* @__PURE__ */ jsx12(
                               Chip3,
                               {
                                 size: "sm",
@@ -2185,7 +2198,7 @@ function LandingPageViewer({
                                   base: "bg-[#5EC8D6]/12 border border-[#5EC8D6]/25",
                                   content: "text-[#5EC8D6] font-semibold"
                                 },
-                                startContent: /* @__PURE__ */ jsx11(
+                                startContent: /* @__PURE__ */ jsx12(
                                   Icon9,
                                   {
                                     icon: "solar:verified-check-bold",
@@ -2221,7 +2234,7 @@ function LandingPageViewer({
                         )}`,
                         style: { order: getSectionOrder("social_block") },
                         children: [
-                          settings.social_links && settings.social_links.length > 0 && /* @__PURE__ */ jsx11(
+                          settings.social_links && settings.social_links.length > 0 && /* @__PURE__ */ jsx12(
                             motion10.div,
                             {
                               initial: { opacity: 0 },
@@ -2232,7 +2245,7 @@ function LandingPageViewer({
                                 var _a2;
                                 const isMono = isMonochromeSocialIcon(social);
                                 const isSnapchat = isSnapchatSocialIcon(social);
-                                return /* @__PURE__ */ jsx11(
+                                return /* @__PURE__ */ jsx12(
                                   Button3,
                                   {
                                     as: "a",
@@ -2249,7 +2262,7 @@ function LandingPageViewer({
                                     size: "sm",
                                     variant: "light",
                                     className: `h-10 w-10 min-w-10 rounded-full bg-white p-0 shadow-[0_10px_24px_rgba(0,0,0,0.28)] ring-1 ring-black/5 transition-transform hover:scale-110 ${isSnapchat ? "text-[#111111] hover:bg-[#111111] hover:text-[#FFFC00]" : isMono ? "text-[#111111] hover:bg-[#111111] hover:text-white" : "text-[#111111] hover:bg-white"}`,
-                                    children: /* @__PURE__ */ jsx11(
+                                    children: /* @__PURE__ */ jsx12(
                                       Icon9,
                                       {
                                         icon: social.icon,
@@ -2264,7 +2277,7 @@ function LandingPageViewer({
                               })
                             }
                           ),
-                          settings.show_follower_count && (settings.follower_count || 0) > 0 && /* @__PURE__ */ jsx11(
+                          settings.show_follower_count && (settings.follower_count || 0) > 0 && /* @__PURE__ */ jsx12(
                             motion10.div,
                             {
                               initial: { opacity: 0 },
@@ -2277,7 +2290,7 @@ function LandingPageViewer({
                                   className: "text-sm",
                                   style: { color: themeColors.textSecondary },
                                   children: [
-                                    /* @__PURE__ */ jsx11(
+                                    /* @__PURE__ */ jsx12(
                                       "span",
                                       {
                                         className: "font-semibold",
@@ -2297,7 +2310,7 @@ function LandingPageViewer({
                     ),
                     voiceSection,
                     lightboxSection,
-                    isSectionEnabled("bio") && settings.bio && /* @__PURE__ */ jsx11(
+                    isSectionEnabled("bio") && settings.bio && /* @__PURE__ */ jsx12(
                       motion10.p,
                       {
                         initial: { opacity: 0 },
@@ -2313,12 +2326,12 @@ function LandingPageViewer({
                         children: settings.bio
                       }
                     ),
-                    isSectionEnabled("cta_block") && /* @__PURE__ */ jsx11(
+                    isSectionEnabled("cta_block") && /* @__PURE__ */ jsx12(
                       "div",
                       {
                         className: `w-full ${getSectionSpacingClass("cta_block")}`,
                         style: { order: getSectionOrder("cta_block") },
-                        children: settings.cta_cards && settings.cta_cards.length > 0 ? /* @__PURE__ */ jsx11("div", { className: "w-full grid grid-cols-1 sm:grid-cols-2 gap-3", children: settings.cta_cards.sort((a, b) => a.order - b.order).map((card, index) => {
+                        children: settings.cta_cards && settings.cta_cards.length > 0 ? /* @__PURE__ */ jsx12("div", { className: "w-full grid grid-cols-1 sm:grid-cols-2 gap-3", children: settings.cta_cards.sort((a, b) => a.order - b.order).map((card, index) => {
                           var _a2, _b2;
                           const size = card.style.size || "standard";
                           let sizeBodyClasses = "p-5 min-h-[120px]";
@@ -2435,7 +2448,7 @@ function LandingPageViewer({
                               },
                               children: [
                                 card.style.type === "image" && card.style.background_image && /* @__PURE__ */ jsxs9(Fragment8, { children: [
-                                  /* @__PURE__ */ jsx11(
+                                  /* @__PURE__ */ jsx12(
                                     "img",
                                     {
                                       src: card.style.background_image,
@@ -2446,7 +2459,7 @@ function LandingPageViewer({
                                       decoding: "async"
                                     }
                                   ),
-                                  /* @__PURE__ */ jsx11(
+                                  /* @__PURE__ */ jsx12(
                                     "div",
                                     {
                                       className: "absolute inset-0 bg-gradient-to-b from-black/30 to-black/60",
@@ -2467,7 +2480,7 @@ function LandingPageViewer({
                                       focusClass = "object-bottom";
                                     else focusClass = "object-center";
                                   }
-                                  return card.style.background_video_poster_url ? /* @__PURE__ */ jsx11(
+                                  return card.style.background_video_poster_url ? /* @__PURE__ */ jsx12(
                                     "img",
                                     {
                                       src: card.style.background_video_poster_url,
@@ -2479,7 +2492,7 @@ function LandingPageViewer({
                                     }
                                   ) : null;
                                 })(),
-                                (isOnlyFansTextIcon || isOnlyFansVipIconText || isOnlyFansContentText) && /* @__PURE__ */ jsx11(
+                                (isOnlyFansTextIcon || isOnlyFansVipIconText || isOnlyFansContentText) && /* @__PURE__ */ jsx12(
                                   "img",
                                   {
                                     src: "/of-logo.svg",
@@ -2489,7 +2502,7 @@ function LandingPageViewer({
                                   }
                                 ),
                                 /* @__PURE__ */ jsxs9("div", { className: "text-center w-full relative z-10", children: [
-                                  isPremiumLogo && /* @__PURE__ */ jsx11("div", { className: "mb-2", children: isOnlyFansVipIconText ? /* @__PURE__ */ jsx11("div", { className: "flex items-center justify-center", children: /* @__PURE__ */ jsx11(
+                                  isPremiumLogo && /* @__PURE__ */ jsx12("div", { className: "mb-2", children: isOnlyFansVipIconText ? /* @__PURE__ */ jsx12("div", { className: "flex items-center justify-center", children: /* @__PURE__ */ jsx12(
                                     "img",
                                     {
                                       src: onlyFansVipAsset,
@@ -2498,7 +2511,7 @@ function LandingPageViewer({
                                       loading: "lazy"
                                     }
                                   ) }) : isOnlyFansContentText ? /* @__PURE__ */ jsxs9("div", { className: "flex items-center justify-center gap-1.5", children: [
-                                    card.style.prefix_text && /* @__PURE__ */ jsx11(
+                                    card.style.prefix_text && /* @__PURE__ */ jsx12(
                                       "span",
                                       {
                                         className: "font-bold leading-none",
@@ -2510,7 +2523,7 @@ function LandingPageViewer({
                                         children: card.style.prefix_text
                                       }
                                     ),
-                                    /* @__PURE__ */ jsx11(
+                                    /* @__PURE__ */ jsx12(
                                       "img",
                                       {
                                         src: onlyFansContentAsset,
@@ -2519,7 +2532,7 @@ function LandingPageViewer({
                                         loading: "lazy"
                                       }
                                     )
-                                  ] }) : isOnlyFansTextIcon ? /* @__PURE__ */ jsx11("div", { className: "flex items-center justify-center", children: /* @__PURE__ */ jsx11(
+                                  ] }) : isOnlyFansTextIcon ? /* @__PURE__ */ jsx12("div", { className: "flex items-center justify-center", children: /* @__PURE__ */ jsx12(
                                     "span",
                                     {
                                       className: "font-bold leading-none",
@@ -2531,7 +2544,7 @@ function LandingPageViewer({
                                       children: card.style.prefix_text || card.title
                                     }
                                   ) }) : /* @__PURE__ */ jsxs9("div", { className: "flex flex-col items-center gap-1", children: [
-                                    card.style.prefix_text && /* @__PURE__ */ jsx11(
+                                    card.style.prefix_text && /* @__PURE__ */ jsx12(
                                       "p",
                                       {
                                         className: "text-base font-semibold",
@@ -2542,7 +2555,7 @@ function LandingPageViewer({
                                       }
                                     ),
                                     /* @__PURE__ */ jsxs9("div", { className: "flex items-center justify-center gap-2", children: [
-                                      /* @__PURE__ */ jsx11(
+                                      /* @__PURE__ */ jsx12(
                                         "img",
                                         {
                                           src: "/of-logo.svg",
@@ -2551,7 +2564,7 @@ function LandingPageViewer({
                                           loading: "lazy"
                                         }
                                       ),
-                                      /* @__PURE__ */ jsx11(
+                                      /* @__PURE__ */ jsx12(
                                         "img",
                                         {
                                           src: "/of.webp",
@@ -2562,7 +2575,7 @@ function LandingPageViewer({
                                       )
                                     ] })
                                   ] }) }),
-                                  !isBrandedNonPremium && card.title && card.title.trim() !== "" && /* @__PURE__ */ jsx11(
+                                  !isBrandedNonPremium && card.title && card.title.trim() !== "" && /* @__PURE__ */ jsx12(
                                     "h3",
                                     {
                                       className: `${sizeTitleClass} font-semibold ${card.style.type === "image" || card.style.type === "gradient" || card.style.type === "solid" || card.style.type === "video" ? "text-white" : "text-foreground"}`,
@@ -2573,7 +2586,7 @@ function LandingPageViewer({
                                       children: card.title
                                     }
                                   ),
-                                  !isBrandedNonPremium && card.description && /* @__PURE__ */ jsx11(
+                                  !isBrandedNonPremium && card.description && /* @__PURE__ */ jsx12(
                                     "p",
                                     {
                                       className: `${sizeDescriptionClass} mt-1 ${card.style.type === "image" || card.style.type === "gradient" || card.style.type === "solid" || card.style.type === "video" ? "text-white/90" : "text-default-500"}`,
@@ -2583,7 +2596,7 @@ function LandingPageViewer({
                                       children: card.description
                                     }
                                   ),
-                                  isBrandedNonPremium && brandedNonPremiumText && /* @__PURE__ */ jsx11(
+                                  isBrandedNonPremium && brandedNonPremiumText && /* @__PURE__ */ jsx12(
                                     "h3",
                                     {
                                       className: `${sizeTitleClass} font-semibold text-white`,
@@ -2595,14 +2608,14 @@ function LandingPageViewer({
                                     }
                                   )
                                 ] }),
-                                isBrandedNonPremium && /* @__PURE__ */ jsx11(Fragment8, { children: card.style.logo_icon && /* @__PURE__ */ jsx11("div", { className: "absolute top-2 right-2 z-20", children: /* @__PURE__ */ jsx11(
+                                isBrandedNonPremium && /* @__PURE__ */ jsx12(Fragment8, { children: card.style.logo_icon && /* @__PURE__ */ jsx12("div", { className: "absolute top-2 right-2 z-20", children: /* @__PURE__ */ jsx12(
                                   "div",
                                   {
                                     className: "rounded-full px-2 py-2 flex items-center justify-center shadow-md",
                                     style: {
                                       backgroundColor: isSnapchatLogo ? "#000000" : "#ffffff"
                                     },
-                                    children: /* @__PURE__ */ jsx11(
+                                    children: /* @__PURE__ */ jsx12(
                                       Icon9,
                                       {
                                         icon: card.style.logo_icon,
@@ -2617,7 +2630,7 @@ function LandingPageViewer({
                               ]
                             }
                           );
-                          const renderCardContent = () => /* @__PURE__ */ jsx11(
+                          const renderCardContent = () => /* @__PURE__ */ jsx12(
                             Card,
                             {
                               isPressable: true,
@@ -2627,10 +2640,10 @@ function LandingPageViewer({
                                 ...getCardStyle(),
                                 ...ctaRoundedClipStyle
                               },
-                              children: /* @__PURE__ */ jsx11(CardBody, { className: "overflow-hidden rounded-2xl p-0", children: renderCardBodyContent() })
+                              children: /* @__PURE__ */ jsx12(CardBody, { className: "overflow-hidden rounded-2xl p-0", children: renderCardBodyContent() })
                             }
                           );
-                          const baseCardContent = cardLinkProps ? /* @__PURE__ */ jsx11(
+                          const baseCardContent = cardLinkProps ? /* @__PURE__ */ jsx12(
                             "a",
                             {
                               href: cardLinkProps.href,
@@ -2645,7 +2658,7 @@ function LandingPageViewer({
                               children: renderCardBodyContent()
                             }
                           ) : renderCardContent();
-                          const cardWithMechanisms = card.ctr_mechanisms ? /* @__PURE__ */ jsx11(
+                          const cardWithMechanisms = card.ctr_mechanisms ? /* @__PURE__ */ jsx12(
                             CTACardWithMechanisms,
                             {
                               card,
@@ -2654,7 +2667,7 @@ function LandingPageViewer({
                               children: baseCardContent
                             }
                           ) : baseCardContent;
-                          const finalContent = showingAgeConfirmationFor === card.id ? /* @__PURE__ */ jsx11(
+                          const finalContent = showingAgeConfirmationFor === card.id ? /* @__PURE__ */ jsx12(
                             AgeConfirmationModal,
                             {
                               isOpen: true,
@@ -2681,7 +2694,7 @@ function LandingPageViewer({
                           ) : cardWithMechanisms;
                           const urgencyBadge = card.style.countdown_badge;
                           const urgencyPosition = (urgencyBadge == null ? void 0 : urgencyBadge.position) || "below";
-                          const urgencyBadgeElement = (urgencyBadge == null ? void 0 : urgencyBadge.enabled) ? /* @__PURE__ */ jsx11(
+                          const urgencyBadgeElement = (urgencyBadge == null ? void 0 : urgencyBadge.enabled) ? /* @__PURE__ */ jsx12(
                             CTAUrgencyBadge,
                             {
                               label: urgencyBadge.label,
@@ -2701,41 +2714,41 @@ function LandingPageViewer({
                               },
                               className: `relative overflow-visible ${sizeColSpanClass}`,
                               children: [
-                                urgencyBadgeElement && urgencyPosition === "above" && /* @__PURE__ */ jsx11("div", { className: "mb-2 flex w-full justify-center", children: urgencyBadgeElement }),
+                                urgencyBadgeElement && urgencyPosition === "above" && /* @__PURE__ */ jsx12("div", { className: "mb-2 flex w-full justify-center", children: urgencyBadgeElement }),
                                 /* @__PURE__ */ jsxs9(
                                   "div",
                                   {
                                     className: "relative z-10 rounded-2xl transition-transform hover:scale-[1.02]",
                                     style: ctaEffectStyle,
                                     children: [
-                                      /* @__PURE__ */ jsx11("div", { className: "relative z-10 rounded-2xl overflow-hidden", children: finalContent }),
-                                      urgencyBadgeElement && urgencyPosition === "inside_bottom" && /* @__PURE__ */ jsx11("div", { className: "pointer-events-none absolute inset-x-0 bottom-2 z-20 flex justify-center px-3", children: urgencyBadgeElement })
+                                      /* @__PURE__ */ jsx12("div", { className: "relative z-10 rounded-2xl overflow-hidden", children: finalContent }),
+                                      urgencyBadgeElement && urgencyPosition === "inside_bottom" && /* @__PURE__ */ jsx12("div", { className: "pointer-events-none absolute inset-x-0 bottom-2 z-20 flex justify-center px-3", children: urgencyBadgeElement })
                                     ]
                                   }
                                 ),
-                                urgencyBadgeElement && urgencyPosition === "below" && /* @__PURE__ */ jsx11("div", { className: "flex w-full justify-center pb-4", children: urgencyBadgeElement })
+                                urgencyBadgeElement && urgencyPosition === "below" && /* @__PURE__ */ jsx12("div", { className: "flex w-full justify-center pb-4", children: urgencyBadgeElement })
                               ]
                             },
                             card.id
                           );
-                        }) }) : /* @__PURE__ */ jsx11(
+                        }) }) : /* @__PURE__ */ jsx12(
                           motion10.div,
                           {
                             initial: { opacity: 0, y: 10 },
                             animate: { opacity: 1, y: 0 },
                             transition: { delay: 0.6, duration: 0.3 },
                             className: "w-full px-4",
-                            children: !isPreview && link.destination_url ? /* @__PURE__ */ jsx11(
+                            children: !isPreview && link.destination_url ? /* @__PURE__ */ jsx12(
                               "a",
                               {
                                 ...getNativeLinkProps(link.destination_url, true),
                                 className: "block w-full rounded-xl bg-content1 shadow-lg transition-transform hover:scale-[1.02]",
-                                children: /* @__PURE__ */ jsx11("div", { className: "p-6", children: /* @__PURE__ */ jsxs9("div", { className: "flex items-center justify-between", children: [
+                                children: /* @__PURE__ */ jsx12("div", { className: "p-6", children: /* @__PURE__ */ jsxs9("div", { className: "flex items-center justify-between", children: [
                                   /* @__PURE__ */ jsxs9("div", { className: "flex-1", children: [
-                                    /* @__PURE__ */ jsx11("h3", { className: "text-lg font-semibold text-foreground", children: link.title || "Click here" }),
-                                    link.description && /* @__PURE__ */ jsx11("p", { className: "text-sm text-default-500 mt-1", children: link.description })
+                                    /* @__PURE__ */ jsx12("h3", { className: "text-lg font-semibold text-foreground", children: link.title || "Click here" }),
+                                    link.description && /* @__PURE__ */ jsx12("p", { className: "text-sm text-default-500 mt-1", children: link.description })
                                   ] }),
-                                  /* @__PURE__ */ jsx11(
+                                  /* @__PURE__ */ jsx12(
                                     Icon9,
                                     {
                                       icon: "solar:arrow-right-line-duotone",
@@ -2745,18 +2758,18 @@ function LandingPageViewer({
                                   )
                                 ] }) })
                               }
-                            ) : /* @__PURE__ */ jsx11(
+                            ) : /* @__PURE__ */ jsx12(
                               Card,
                               {
                                 isPressable: true,
                                 onPress: handleButtonClick,
                                 className: "w-full hover:scale-[1.02] transition-transform shadow-lg",
-                                children: /* @__PURE__ */ jsx11(CardBody, { className: "p-6", children: /* @__PURE__ */ jsxs9("div", { className: "flex items-center justify-between", children: [
+                                children: /* @__PURE__ */ jsx12(CardBody, { className: "p-6", children: /* @__PURE__ */ jsxs9("div", { className: "flex items-center justify-between", children: [
                                   /* @__PURE__ */ jsxs9("div", { className: "flex-1", children: [
-                                    /* @__PURE__ */ jsx11("h3", { className: "text-lg font-semibold text-foreground", children: link.title || "Click here" }),
-                                    link.description && /* @__PURE__ */ jsx11("p", { className: "text-sm text-default-500 mt-1", children: link.description })
+                                    /* @__PURE__ */ jsx12("h3", { className: "text-lg font-semibold text-foreground", children: link.title || "Click here" }),
+                                    link.description && /* @__PURE__ */ jsx12("p", { className: "text-sm text-default-500 mt-1", children: link.description })
                                   ] }),
-                                  /* @__PURE__ */ jsx11(
+                                  /* @__PURE__ */ jsx12(
                                     Icon9,
                                     {
                                       icon: "solar:arrow-right-line-duotone",
@@ -2788,7 +2801,7 @@ function LandingPageViewer({
 import { useEffect as useEffect6, useId, useRef as useRef3, useState as useState9 } from "react";
 
 // src/creator-privacy-policy.tsx
-import { jsx as jsx12, jsxs as jsxs10 } from "react/jsx-runtime";
+import { jsx as jsx13, jsxs as jsxs10 } from "react/jsx-runtime";
 var MAX_CREATOR_PRIVACY_POLICY_LENGTH = 2e4;
 function defaultCreatorPrivacyTemplate(usesCloudflare = true) {
   return [
@@ -2823,7 +2836,7 @@ function policyInline(text) {
   let last = 0;
   for (const match of text.matchAll(pattern)) {
     nodes.push(text.slice(last, match.index));
-    nodes.push(/* @__PURE__ */ jsx12("a", { className: "underline", href: match[2], target: "_blank", rel: "noopener noreferrer", children: match[1] }, match.index));
+    nodes.push(/* @__PURE__ */ jsx13("a", { className: "underline", href: match[2], target: "_blank", rel: "noopener noreferrer", children: match[1] }, match.index));
     last = match.index + match[0].length;
   }
   nodes.push(text.slice(last));
@@ -2840,12 +2853,12 @@ function CreatorPrivacyPolicy({ creatorName, domain, usesCloudflare = true, temp
       "Website: ",
       domain
     ] }),
-    text.split(/\n\s*\n/).map((block, index) => /^#{1,3} /.test(block) ? /* @__PURE__ */ jsx12("h2", { className: "text-xl font-semibold", children: block.replace(/^#{1,3} /, "") }, index) : /* @__PURE__ */ jsx12("p", { style: { whiteSpace: "pre-line", overflowWrap: "anywhere" }, children: policyInline(block) }, index))
+    text.split(/\n\s*\n/).map((block, index) => /^#{1,3} /.test(block) ? /* @__PURE__ */ jsx13("h2", { className: "text-xl font-semibold", children: block.replace(/^#{1,3} /, "") }, index) : /* @__PURE__ */ jsx13("p", { style: { whiteSpace: "pre-line", overflowWrap: "anywhere" }, children: policyInline(block) }, index))
   ] });
 }
 
 // src/creator-page-flow.tsx
-import { Fragment as Fragment9, jsx as jsx13, jsxs as jsxs11 } from "react/jsx-runtime";
+import { Fragment as Fragment9, jsx as jsx14, jsxs as jsxs11 } from "react/jsx-runtime";
 var turnstileScript;
 function loadTurnstile() {
   if (window.turnstile) return Promise.resolve();
@@ -2903,7 +2916,7 @@ function TurnstileCheck({ siteKey, onToken, onError }) {
       if (widget !== void 0) (_a = window.turnstile) == null ? void 0 : _a.remove(widget);
     };
   }, [siteKey]);
-  return /* @__PURE__ */ jsx13("div", { ref: container, className: "min-h-[65px] w-full", style: { margin: "14px 0 10px", display: "flex", alignItems: "center", justifyContent: "center" } });
+  return /* @__PURE__ */ jsx14("div", { ref: container, className: "min-h-[65px] w-full", style: { margin: "14px 0 10px", display: "flex", alignItems: "center", justifyContent: "center" } });
 }
 function CreatorPageFlow({ link, settings, creatorName: ownerName, stage = "intro", isPreview = false, joinHref, privacyHref, privacyPolicyTemplate, turnstileSiteKey, twoPageEnabled = true, verify, renderPage }) {
   const [previewStage, setPreviewStage] = useState9(stage);
@@ -2991,47 +3004,47 @@ function CreatorPageFlow({ link, settings, creatorName: ownerName, stage = "intr
   };
   return /* @__PURE__ */ jsxs11("div", { className: "relative", "data-creator-stage": isTwoPage ? currentStage : "single", children: [
     isPreview && isTwoPage && /* @__PURE__ */ jsxs11("nav", { "aria-label": "Creator flow preview", className: "flex justify-center gap-2 bg-black p-3 text-xs text-white", children: [
-      /* @__PURE__ */ jsx13("button", { type: "button", onClick: () => {
+      /* @__PURE__ */ jsx14("button", { type: "button", onClick: () => {
         setPreviewStage("intro");
         setPending(null);
         setPreviewComplete(false);
       }, children: "First page" }),
-      /* @__PURE__ */ jsx13("span", { "aria-hidden": "true", children: "\u2192" }),
-      /* @__PURE__ */ jsx13("button", { type: "button", onClick: () => {
+      /* @__PURE__ */ jsx14("span", { "aria-hidden": "true", children: "\u2192" }),
+      /* @__PURE__ */ jsx14("button", { type: "button", onClick: () => {
         setPreviewStage("join");
         setPending(null);
         setPreviewComplete(false);
       }, children: "Second page" })
     ] }),
-    /* @__PURE__ */ jsx13("div", { "aria-hidden": activeDialog || void 0, inert: activeDialog ? true : void 0, children: renderPage(
+    /* @__PURE__ */ jsx14("div", { "aria-hidden": activeDialog || void 0, inert: activeDialog ? true : void 0, children: renderPage(
       isTwoPage ? creatorJourneySettings(settings, link, currentStage, joinHref) : settings != null ? settings : {},
       activate,
-      /* @__PURE__ */ jsx13("footer", { className: isTwoPage ? "hvj-footer" : "relative z-10 mt-auto shrink-0 px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-4 text-center text-sm", style: { color: (settings == null ? void 0 : settings.theme_mode) === "light" && !isTwoPage ? "#71717a" : "rgba(255,255,255,0.6)" }, children: /* @__PURE__ */ jsx13("a", { className: "underline underline-offset-4", href: privacyHref, onClick: isPreview ? (event) => {
+      /* @__PURE__ */ jsx14("footer", { className: isTwoPage ? "hvj-footer" : "relative z-10 mt-auto shrink-0 px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-4 text-center text-sm", style: { color: (settings == null ? void 0 : settings.theme_mode) === "light" && !isTwoPage ? "#71717a" : "rgba(255,255,255,0.6)" }, children: /* @__PURE__ */ jsx14("a", { className: "underline underline-offset-4", href: privacyHref, onClick: isPreview ? (event) => {
         event.preventDefault();
         setPrivacy(true);
       } : void 0, children: "Privacy Policy" }) })
     ) }),
-    isTwoPage && previewComplete && /* @__PURE__ */ jsx13("p", { role: "status", className: "bg-black p-3 text-center text-sm text-white", children: "Preview complete. The live page continues through the existing tracked link." }),
-    activeDialog && /* @__PURE__ */ jsx13("div", { className: `${isPreview ? "absolute" : "fixed"} inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-sm`, style: !privacy ? { background: "rgba(0,0,0,.72)", backdropFilter: "blur(6px)" } : void 0, children: /* @__PURE__ */ jsx13("div", { ref: modal, tabIndex: -1, role: "dialog", "aria-modal": "true", "aria-labelledby": titleId, className: "my-auto w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl border border-white/15 bg-[#121214] p-5 text-center text-white shadow-2xl", style: !privacy ? { maxWidth: "320px", background: "#141414", borderColor: "#262626", padding: "22px 18px 18px" } : void 0, children: privacy ? /* @__PURE__ */ jsxs11(Fragment9, { children: [
-      /* @__PURE__ */ jsx13("h2", { id: titleId, className: "sr-only", children: "Privacy Policy" }),
-      /* @__PURE__ */ jsx13("button", { type: "button", className: "rounded-full border border-white/30 px-5 py-2", onClick: () => setPrivacy(false), children: "Close" }),
-      /* @__PURE__ */ jsx13("div", { className: "text-left", children: /* @__PURE__ */ jsx13(CreatorPrivacyPolicy, { template: privacyPolicyTemplate, creatorName, domain: (link == null ? void 0 : link.domain) || void 0, usesCloudflare: isTwoPage }) })
+    isTwoPage && previewComplete && /* @__PURE__ */ jsx14("p", { role: "status", className: "bg-black p-3 text-center text-sm text-white", children: "Preview complete. The live page continues through the existing tracked link." }),
+    activeDialog && /* @__PURE__ */ jsx14("div", { className: `${isPreview ? "absolute" : "fixed"} inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-sm`, style: !privacy ? { background: "rgba(0,0,0,.72)", backdropFilter: "blur(6px)" } : void 0, children: /* @__PURE__ */ jsx14("div", { ref: modal, tabIndex: -1, role: "dialog", "aria-modal": "true", "aria-labelledby": titleId, className: "my-auto w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl border border-white/15 bg-[#121214] p-5 text-center text-white shadow-2xl", style: !privacy ? { maxWidth: "320px", background: "#141414", borderColor: "#262626", padding: "22px 18px 18px" } : void 0, children: privacy ? /* @__PURE__ */ jsxs11(Fragment9, { children: [
+      /* @__PURE__ */ jsx14("h2", { id: titleId, className: "sr-only", children: "Privacy Policy" }),
+      /* @__PURE__ */ jsx14("button", { type: "button", className: "rounded-full border border-white/30 px-5 py-2", onClick: () => setPrivacy(false), children: "Close" }),
+      /* @__PURE__ */ jsx14("div", { className: "text-left", children: /* @__PURE__ */ jsx14(CreatorPrivacyPolicy, { template: privacyPolicyTemplate, creatorName, domain: (link == null ? void 0 : link.domain) || void 0, usesCloudflare: isTwoPage }) })
     ] }) : /* @__PURE__ */ jsxs11(Fragment9, { children: [
-      /* @__PURE__ */ jsx13("h2", { id: titleId, className: "font-semibold", style: { fontSize: "19px", lineHeight: "1.5", margin: "0 0 6px" }, children: "Are you over 18?" }),
-      /* @__PURE__ */ jsx13("p", { className: "text-white/70", style: { fontSize: "13px", lineHeight: "1.5", margin: 0 }, children: "This link contains content for adults only. Please confirm you are 18 or older to continue." }),
-      isPreview ? /* @__PURE__ */ jsx13("div", { className: "my-4 rounded-lg border border-white/20 p-4 text-sm text-white/70", children: "Cloudflare verification appears here on the live page. Preview only." }) : turnstileSiteKey ? /* @__PURE__ */ jsx13(TurnstileCheck, { siteKey: turnstileSiteKey, onToken: (value) => {
+      /* @__PURE__ */ jsx14("h2", { id: titleId, className: "font-semibold", style: { fontSize: "19px", lineHeight: "1.5", margin: "0 0 6px" }, children: "Are you over 18?" }),
+      /* @__PURE__ */ jsx14("p", { className: "text-white/70", style: { fontSize: "13px", lineHeight: "1.5", margin: 0 }, children: "This link contains content for adults only. Please confirm you are 18 or older to continue." }),
+      isPreview ? /* @__PURE__ */ jsx14("div", { className: "my-4 rounded-lg border border-white/20 p-4 text-sm text-white/70", children: "Cloudflare verification appears here on the live page. Preview only." }) : turnstileSiteKey ? /* @__PURE__ */ jsx14(TurnstileCheck, { siteKey: turnstileSiteKey, onToken: (value) => {
         setToken(value);
         if (value) setError("");
-      }, onError: setError }, attempt) : /* @__PURE__ */ jsx13("p", { role: "alert", className: "my-4 text-sm", children: "Verification is temporarily unavailable. Please try again later." }),
-      error && /* @__PURE__ */ jsx13("p", { role: "alert", className: "my-3 text-sm text-red-300", children: error }),
-      /* @__PURE__ */ jsx13("button", { type: "button", className: "mt-2 w-full rounded-full bg-white px-5 py-3 text-[15px] font-semibold text-black disabled:opacity-40", disabled: busy || !isPreview && !token, onClick: confirm, children: busy ? "Verifying\u2026" : "Yes, I'm over 18" }),
-      !isPreview && error && /* @__PURE__ */ jsx13("button", { type: "button", className: "mt-3 text-sm underline", onClick: () => {
+      }, onError: setError }, attempt) : /* @__PURE__ */ jsx14("p", { role: "alert", className: "my-4 text-sm", children: "Verification is temporarily unavailable. Please try again later." }),
+      error && /* @__PURE__ */ jsx14("p", { role: "alert", className: "my-3 text-sm text-red-300", children: error }),
+      /* @__PURE__ */ jsx14("button", { type: "button", className: "mt-2 w-full rounded-full bg-white px-5 py-3 text-[15px] font-semibold text-black disabled:opacity-40", disabled: busy || !isPreview && !token, onClick: confirm, children: busy ? "Verifying\u2026" : "Yes, I'm over 18" }),
+      !isPreview && error && /* @__PURE__ */ jsx14("button", { type: "button", className: "mt-3 text-sm underline", onClick: () => {
         setError("");
         setToken("");
         setAttempt((value) => value + 1);
       }, children: "Retry verification" }),
-      /* @__PURE__ */ jsx13("button", { type: "button", disabled: busy, className: "mt-2 w-full rounded-full border border-white/20 px-5 py-3 text-[15px] font-semibold text-white/70", onClick: () => setPending(null), children: "No, take me back" }),
-      /* @__PURE__ */ jsx13("a", { href: privacyHref, className: "mt-4 inline-block text-xs underline text-white/60", onClick: isPreview ? (event) => {
+      /* @__PURE__ */ jsx14("button", { type: "button", disabled: busy, className: "mt-2 w-full rounded-full border border-white/20 px-5 py-3 text-[15px] font-semibold text-white/70", onClick: () => setPending(null), children: "No, take me back" }),
+      /* @__PURE__ */ jsx14("a", { href: privacyHref, className: "mt-4 inline-block text-xs underline text-white/60", onClick: isPreview ? (event) => {
         event.preventDefault();
         setPending(null);
         setPrivacy(true);
@@ -3043,6 +3056,7 @@ export {
   AgeConfirmationModal,
   CTACardWithMechanisms,
   CreatorJourneyLayout,
+  CreatorNativeLink,
   CreatorPageFlow,
   CreatorPrivacyPolicy,
   LandingPageViewer,
