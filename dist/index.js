@@ -1256,6 +1256,7 @@ function LandingPageViewer({
     const root = viewerRootRef.current;
     if (!root) return;
     const prevent = (event) => {
+      if (event.type === "contextmenu" && isV4Intro && event.target instanceof Element && event.target.closest("a[data-creator-native-link]")) return;
       event.preventDefault();
       event.stopPropagation();
     };
@@ -1269,7 +1270,7 @@ function LandingPageViewer({
       root.removeEventListener("drop", prevent, { capture: true });
       root.removeEventListener("selectstart", prevent, { capture: true });
     };
-  }, [protectPublicContent]);
+  }, [protectPublicContent, isV4Intro]);
   const getSocialIconColor = (social) => {
     const value = `${social.platform || ""} ${social.icon || ""}`.toLowerCase();
     if (value.includes("snapchat")) return "#FFFC00";

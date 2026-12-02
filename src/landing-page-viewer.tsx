@@ -355,6 +355,7 @@ export function LandingPageViewer({
     if (!root) return;
 
     const prevent = (event: Event) => {
+      if (event.type === "contextmenu" && isV4Intro && event.target instanceof Element && event.target.closest("a[data-creator-native-link]")) return;
       event.preventDefault();
       event.stopPropagation();
     };
@@ -370,7 +371,7 @@ export function LandingPageViewer({
       root.removeEventListener("drop", prevent, { capture: true });
       root.removeEventListener("selectstart", prevent, { capture: true });
     };
-  }, [protectPublicContent]);
+  }, [protectPublicContent, isV4Intro]);
 
   const getSocialIconColor = (social: { icon?: string; platform?: string }) => {
     const value = `${social.platform || ""} ${social.icon || ""}`.toLowerCase();
