@@ -225,6 +225,13 @@ declare function CreatorJourneyLayout({ settings, pageFooter, nativeLinkSubtitle
     renderExtraSection?: (key: "voice_note" | "gallery") => React.ReactNode;
 }): react_jsx_runtime.JSX.Element;
 
+declare function CreatorNativeLink({ href, className, descriptionId, children }: {
+    href: string;
+    className?: string;
+    descriptionId?: string;
+    children: React.ReactNode;
+}): react_jsx_runtime.JSX.Element;
+
 declare const MAX_CREATOR_PRIVACY_POLICY_LENGTH = 20000;
 /** Always resolve the current default at read time; do not copy it to every link. */
 declare function defaultCreatorPrivacyTemplate(usesCloudflare?: boolean): string;
@@ -237,4 +244,4 @@ declare function CreatorPrivacyPolicy({ creatorName, domain, usesCloudflare, tem
     template?: string | null;
 }): react_jsx_runtime.JSX.Element;
 
-export { AgeConfirmationModal, type AgeConfirmationModalProps, type CTACard, type CTACardStyle, CTACardWithMechanisms, CreatorJourneyLayout, CreatorPageFlow, type CreatorPageFlowProps, type CreatorPageStage, CreatorPrivacyPolicy, type LandingPageSettings, LandingPageViewer, type LayoutSectionKey, type Link, MAX_CREATOR_PRIVACY_POLICY_LENGTH, ModernAudioPlayer, type SectionSpacing, type SocialLink, WHITEHAT_V4_INTRO_BUTTON_LABEL, appendCreatorJourneySearch, creatorDisplayName, creatorJourneySettings, creatorPrivacyPolicyText, creatorUsesTwoPageFlow, defaultCreatorPrivacyTemplate };
+export { AgeConfirmationModal, type AgeConfirmationModalProps, type CTACard, type CTACardStyle, CTACardWithMechanisms, CreatorJourneyLayout, CreatorNativeLink, CreatorPageFlow, type CreatorPageFlowProps, type CreatorPageStage, CreatorPrivacyPolicy, type LandingPageSettings, LandingPageViewer, type LayoutSectionKey, type Link, MAX_CREATOR_PRIVACY_POLICY_LENGTH, ModernAudioPlayer, type SectionSpacing, type SocialLink, WHITEHAT_V4_INTRO_BUTTON_LABEL, appendCreatorJourneySearch, creatorDisplayName, creatorJourneySettings, creatorPrivacyPolicyText, creatorUsesTwoPageFlow, defaultCreatorPrivacyTemplate };
