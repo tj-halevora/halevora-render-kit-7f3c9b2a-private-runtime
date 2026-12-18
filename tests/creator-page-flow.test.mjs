@@ -74,3 +74,21 @@ test('explicit layout visibility survives both stages, including a disabled CTA 
   for(const stage of ['intro','join']){const result=creatorJourneySettings(source,{},stage,'/join');assert.deepEqual(Array.from(result.layout_sections),layout);assert.equal(result.gallery_images,source.gallery_images);assert.equal(result.voice_note_url,source.voice_note_url);assert.equal(source.cta_cards[0].url,'/go/private/own');}
  }
 });
+
+test('V3 opt-in uses each second-page CTA title without changing the rest of the card', () => {
+  const cards = [
+    { id: 'a', title: ' First ', order: 2, url: '/go/example/a' },
+    { id: 'b', title: 'x'.repeat(90), order: 0, url: '/go/example/b' },
+    { id: 'c', title: '   ', order: 1, url: '/go/example/c' },
+  ];
+  const base = { section_spacing: { __creator_join_button_text: 'Shared' }, cta_cards: cards };
+  const optIn = { ...base, section_spacing: { ...base.section_spacing, __creator_join_use_individual_labels: true } };
+  const v3 = { link_type: 'whitehat_v3' };
+  const join = (settings, link = v3) => Array.from(creatorJourneySettings(settings, link, 'join', '/join/example').cta_cards);
+  assert.deepEqual(join(optIn).map(card => card.title), ['First', 'x'.repeat(80), 'Shared']);
+  assert.deepEqual(join(optIn).map(({ id, order, url }) => [id, order, url]), cards.map(({ id, order, url }) => [id, order, url]));
+  assert.deepEqual(join(base).map(card => card.title), ['Shared', 'Shared', 'Shared']);
+  assert.deepEqual(join(optIn, { link_type: 'whitehat_v4' }).map(card => card.title), ['Shared', 'Shared', 'Shared']);
+  assert.equal(join({ ...optIn, cta_cards: [] })[0].title, 'Shared');
+  assert.equal(creatorJourneySettings(optIn, v3, 'intro', '/join/example').cta_cards[0].title, 'more of me');
+});
