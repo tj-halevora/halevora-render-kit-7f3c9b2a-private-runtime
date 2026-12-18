@@ -35,6 +35,12 @@ export function creatorJourneySettings(settings: any, link: any, stage: CreatorP
   };
   const introText = text("__creator_intro_button_text", link?.link_type === "whitehat_v4" ? WHITEHAT_V4_INTRO_BUTTON_LABEL : "more of me", 80);
   const joinText = text("__creator_join_button_text", "chat with me", 80);
+  const individualJoinLabels = link?.link_type === "whitehat_v3" &&
+    spacing.__creator_join_use_individual_labels === true;
+  const joinLabel = (title: unknown) => {
+    if (!individualJoinLabels || typeof title !== "string") return joinText;
+    return title.replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, 80) || joinText;
+  };
   const joinDescription = text("__creator_join_description", "More of my content. Tap below to chat with me.", 240, true);
   const cards = Array.isArray(source.cta_cards) ? source.cta_cards : [];
   const fallback = { id: "default", title: "Chat with me", url: link?.destination_url || "", order: 0, style: { type: "solid", background_color: "#ffffff", text_color: "#08080a" } };
@@ -54,7 +60,7 @@ export function creatorJourneySettings(settings: any, link: any, stage: CreatorP
     ...(stage === "join" ? {
       // Only the presentation changes; every saved tracked capability survives.
       cta_cards: (cards.length ? cards : [fallback]).map((card: any) => ({
-        ...card, title: joinText, description: null,
+        ...card, title: cards.length ? joinLabel(card.title) : joinText, description: null,
         style: { ...fallback.style }, ctr_mechanisms: null, require_18plus: false,
       })),
     } : {}),
